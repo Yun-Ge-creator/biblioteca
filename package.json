@@ -1,0 +1,16 @@
+{
+  "name": "biblioteca",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicativo Web Local-First para organizar e documentar projetos de desenvolvimento com IA (vibecoding).",
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c cyan,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "lint": "npm run lint --prefix frontend",
+    "build": "npm run build --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "license": "MIT"
+}
