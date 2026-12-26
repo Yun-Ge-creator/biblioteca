@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BookMarked, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { api } from './api/client.js';
 import { DashboardPage } from './pages/DashboardPage.jsx';
 import { ProjectDetailPage } from './pages/ProjectDetailPage.jsx';
@@ -104,30 +104,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas-soft text-ink">
-      {/* Nav-bar fixa seguindo DESIGN.md (64px, canvas branco, hairline) */}
-      <header className="sticky top-0 z-30 h-16 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+      {/* Top-nav compacto seguindo o DESIGN.md (Amie): branco puro, wordmark + ponto salmão e único CTA sky-blue */}
+      <header className="sticky top-0 z-30 h-14 border-b border-hairline/70 bg-canvas/95 backdrop-blur-sm">
         <div className="mx-auto flex h-full max-w-page items-center justify-between gap-4 px-4 sm:px-6">
           <nav aria-label="Navegação principal" className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={navigateToDashboard}
-              className="inline-flex items-center gap-2.5 text-ink hover:opacity-80 transition-opacity"
+              className="inline-flex items-center gap-2 text-ink hover:opacity-75 transition-opacity"
             >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-primary text-on-primary shrink-0">
-                <BookMarked className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="text-base font-semibold tracking-[-0.02em]">Biblioteca</span>
+              <span className="text-base font-bold tracking-[-0.02em]">Biblioteca</span>
+              <span
+                className="h-2 w-2 rounded-full bg-accent-pink shrink-0"
+                aria-hidden="true"
+              />
             </button>
 
-            <span className="hidden sm:inline-block h-4 w-px bg-hairline" aria-hidden="true" />
-            <span className="hidden sm:inline-block type-caption-mono text-mute">v0.1 · local</span>
+            <span className="hidden sm:inline-block h-3.5 w-px bg-hairline" aria-hidden="true" />
+            <span className="hidden sm:inline-block type-caption text-ink-faint">v0.2 · local</span>
           </nav>
 
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-primary px-3 text-sm font-medium text-on-primary hover:bg-ink/90 transition-colors shrink-0"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-canvas hover:bg-[#0d96e6] transition-colors shrink-0"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Novo Projeto</span>
@@ -155,9 +156,9 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-hairline bg-canvas py-5">
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-2 px-4 sm:px-6 text-xs text-mute">
-          <span className="type-caption-mono">Biblioteca · SQLite + Uploads locais em ./data</span>
+      <footer className="border-t border-hairline/70 bg-canvas py-4">
+        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-2 px-4 sm:px-6 type-caption text-ink-faint">
+          <span>Biblioteca · SQLite e uploads locais em ./data</span>
           <span>100% Local-First</span>
         </div>
       </footer>

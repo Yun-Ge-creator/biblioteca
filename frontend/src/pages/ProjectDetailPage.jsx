@@ -15,7 +15,7 @@ import { StatusBadge } from '../components/StatusBadge.jsx';
 import { TimelineTab } from '../components/TimelineTab.jsx';
 import { ScreenshotsTab } from '../components/ScreenshotsTab.jsx';
 import { PromptsTab } from '../components/PromptsTab.jsx';
-import { parseTags } from '../utils/format.js';
+import { formatDateTime, formatRelativeTime, parseTags } from '../utils/format.js';
 
 export function ProjectDetailPage({
   projectId,
@@ -125,23 +125,23 @@ export function ProjectDetailPage({
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-page px-4 sm:px-6 py-8" aria-busy="true">
-        <div className="h-8 w-40 rounded bg-canvas-soft-2 mb-6 animate-pulse" />
-        <div className="h-36 rounded-md bg-canvas shadow-subtle animate-pulse" />
+      <div className="mx-auto max-w-page px-4 sm:px-6 py-6" aria-busy="true">
+        <div className="h-8 w-40 rounded-md bg-surface-1 mb-5 animate-pulse" />
+        <div className="h-36 rounded-lg border border-hairline bg-canvas animate-pulse" />
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="mx-auto max-w-page px-4 sm:px-6 py-10">
-        <p role="alert" className="rounded-md bg-error-soft p-4 text-sm text-error-deep mb-4">
+      <div className="mx-auto max-w-page px-4 sm:px-6 py-8">
+        <p role="alert" className="rounded-lg border border-accent-pink bg-accent-pink/20 p-4 text-sm text-[#8f1d1d] mb-4">
           {error || 'Projeto não encontrado.'}
         </p>
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3.5 text-sm font-medium text-ink hover:bg-canvas-soft-2"
+          className="inline-flex h-9 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-3.5 text-sm font-medium text-ink hover:bg-surface-1"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar ao dashboard
@@ -151,6 +151,7 @@ export function ProjectDetailPage({
   }
 
   const tags = parseTags(project.tags);
+  const lastUpdated = project.updated_at || project.created_at;
   const tabs = [
     { id: 'timeline', label: 'Linha do Tempo', count: entries.length, icon: Clock },
     { id: 'screenshots', label: 'Galeria de Prints', count: screenshots.length, icon: ImageIcon },
@@ -158,12 +159,12 @@ export function ProjectDetailPage({
   ];
 
   return (
-    <div className="mx-auto max-w-page px-4 sm:px-6 py-8">
-      <div className="mb-5">
+    <div className="mx-auto max-w-page px-4 sm:px-6 py-6">
+      <div className="mb-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1 -ml-2 text-sm text-body hover:bg-canvas-soft-2 hover:text-ink transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 -ml-2 text-sm text-ink-muted hover:bg-surface-1 hover:text-ink transition-colors"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar aos projetos
@@ -171,55 +172,67 @@ export function ProjectDetailPage({
       </div>
 
       {error && (
-        <div role="alert" className="mb-6 rounded-md bg-error-soft p-3.5 text-sm text-error-deep">
+        <div role="alert" className="mb-5 rounded-lg border border-accent-pink bg-accent-pink/20 p-3.5 text-sm text-[#8f1d1d]">
           {error}
         </div>
       )}
 
       {/* Cabeçalho do projeto */}
-      <section className="rounded-md bg-canvas p-6 shadow-soft-stack mb-6">
+      <section className="rounded-lg border border-hairline bg-canvas p-5 sm:p-6 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="type-display-md text-ink break-words">{project.name}</h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="type-heading-md sm:text-2xl sm:font-bold text-ink break-words">
+                {project.name}
+              </h1>
               <StatusBadge status={project.status} />
             </div>
 
             {project.description && (
-              <p className="mt-2 text-sm text-body leading-relaxed max-w-3xl break-words">
+              <p className="mt-2 text-sm text-ink-muted leading-relaxed max-w-3xl break-words">
                 {project.description}
               </p>
             )}
 
-            {tags.length > 0 && (
-              <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                {tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-canvas-soft-2 px-2.5 py-0.5 type-caption-mono text-body"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+              {tags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-xs bg-surface-1 px-2 py-0.5 text-xs text-ink-soft"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <time
+                dateTime={lastUpdated}
+                title={formatDateTime(lastUpdated)}
+                className="type-caption text-ink-faint tabular-nums"
+              >
+                Atualizado {formatRelativeTime(lastUpdated)}
+              </time>
+            </div>
 
             {project.local_path && (
-              <div className="mt-4 inline-flex max-w-full items-center gap-2 rounded-sm border border-hairline bg-canvas-soft px-3 py-1.5">
-                <FolderOpen className="h-3.5 w-3.5 shrink-0 text-mute" aria-hidden="true" />
-                <code className="type-caption-mono text-ink truncate" title={project.local_path}>
+              <div className="mt-4 inline-flex max-w-full items-center gap-2 rounded-md border border-hairline bg-surface-1/40 px-3 py-1.5">
+                <FolderOpen className="h-3.5 w-3.5 shrink-0 text-ink-muted" aria-hidden="true" />
+                <code className="font-mono text-xs text-ink-soft truncate" title={project.local_path}>
                   {project.local_path}
                 </code>
                 <button
                   type="button"
                   onClick={handleCopyLocalPath}
                   aria-label="Copiar caminho da pasta local"
-                  className="inline-flex items-center gap-1 rounded-xs px-1.5 py-0.5 text-xs font-medium text-body hover:bg-canvas-soft-2 hover:text-ink transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-xs font-medium text-ink-muted hover:bg-canvas hover:text-ink transition-colors shrink-0 whitespace-nowrap"
                 >
                   {copiedPath ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-cyan-deep" aria-hidden="true" />
-                      <span className="text-[#0d6e5a]">Copiado!</span>
+                      <Check className="h-3.5 w-3.5 text-event-success" aria-hidden="true" />
+                      <span className="text-[#0c6b2c]">Copiado!</span>
                     </>
                   ) : (
                     <>
@@ -235,14 +248,14 @@ export function ProjectDetailPage({
           {/* Controles de status, editar e excluir */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <div className="flex items-center gap-2">
-              <label htmlFor="detail-status-select" className="text-xs font-medium text-body">
+              <label htmlFor="detail-status-select" className="text-xs font-medium text-ink-muted">
                 Status:
               </label>
               <select
                 id="detail-status-select"
                 value={project.status}
                 onChange={(e) => handleStatusChange(e.target.value)}
-                className="h-8 rounded-sm border border-hairline bg-canvas px-2.5 text-xs font-medium text-ink focus:border-ink transition-colors"
+                className="h-8 rounded-md border border-hairline bg-canvas px-2.5 text-xs font-medium text-ink hover:border-ink-faint focus:border-primary transition-colors"
               >
                 <option value="active">Ativo</option>
                 <option value="paused">Pausado</option>
@@ -253,26 +266,26 @@ export function ProjectDetailPage({
             <button
               type="button"
               onClick={() => onEditProject(project, loadAll)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-canvas-soft-2 transition-colors"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-3 text-xs font-medium text-ink hover:bg-surface-1 transition-colors"
             >
               <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
               Editar
             </button>
 
             {confirmingDelete ? (
-              <div className="inline-flex items-center gap-1.5 rounded-sm border border-error/30 bg-error-soft px-2 py-1">
-                <span className="text-xs font-medium text-error-deep">Excluir projeto?</span>
+              <div className="inline-flex items-center gap-1.5 rounded-md border border-accent-pink bg-accent-pink/25 px-2.5 py-1">
+                <span className="text-xs font-medium text-[#8f1d1d]">Excluir projeto?</span>
                 <button
                   type="button"
                   onClick={() => onDeleteProject(project.id)}
-                  className="rounded-xs bg-error px-2 py-0.5 text-xs font-medium text-on-primary hover:bg-error-deep transition-colors"
+                  className="rounded-sm bg-[#c92a2a] px-2 py-0.5 text-xs font-medium text-canvas hover:bg-[#a61e1e] transition-colors"
                 >
                   Confirmar
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmingDelete(false)}
-                  className="rounded-xs bg-canvas px-2 py-0.5 text-xs font-medium text-body hover:text-ink transition-colors"
+                  className="rounded-sm bg-canvas px-2 py-0.5 text-xs font-medium text-ink-muted hover:text-ink transition-colors"
                 >
                   Cancelar
                 </button>
@@ -281,7 +294,7 @@ export function ProjectDetailPage({
               <button
                 type="button"
                 onClick={() => setConfirmingDelete(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-canvas px-3 text-xs font-medium text-body hover:border-error/30 hover:bg-error-soft hover:text-error-deep transition-colors"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-hairline bg-canvas px-3 text-xs font-medium text-ink-muted hover:border-accent-pink hover:bg-accent-pink/25 hover:text-[#8f1d1d] transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Excluir
@@ -295,7 +308,7 @@ export function ProjectDetailPage({
       <div
         role="tablist"
         aria-label="Seções do projeto"
-        className="flex items-center gap-1.5 overflow-x-auto border-b border-hairline pb-3 mb-6"
+        className="flex items-center gap-1.5 overflow-x-auto border-b border-hairline/70 pb-3 mb-6"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -309,17 +322,17 @@ export function ProjectDetailPage({
               aria-selected={isSelected}
               aria-controls={`panel-${tab.id}`}
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-pill-sm px-4 text-sm transition-colors ${
+              className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
                 isSelected
-                  ? 'bg-primary text-on-primary font-medium'
-                  : 'bg-canvas text-body border border-hairline hover:bg-canvas-soft-2 hover:text-ink'
+                  ? 'bg-ink text-canvas'
+                  : 'bg-canvas text-ink-muted border border-hairline hover:bg-surface-1 hover:text-ink'
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               <span>{tab.label}</span>
               <span
-                className={`type-caption-mono tabular-nums rounded-full px-1.5 py-0.5 ${
-                  isSelected ? 'bg-on-primary/15 text-on-primary' : 'bg-canvas-soft-2 text-mute'
+                className={`type-caption tabular-nums rounded-full px-1.5 py-0.5 ${
+                  isSelected ? 'bg-canvas/20 text-canvas' : 'bg-surface-1 text-ink-muted'
                 }`}
               >
                 {tab.count}
@@ -330,11 +343,7 @@ export function ProjectDetailPage({
       </div>
 
       {/* Painel ativo */}
-      <div
-        id={`panel-${activeTab}`}
-        role="tabpanel"
-        aria-labelledby={`tab-${activeTab}`}
-      >
+      <div id={`panel-${activeTab}`} role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
         {activeTab === 'timeline' && (
           <TimelineTab
             entries={entries}

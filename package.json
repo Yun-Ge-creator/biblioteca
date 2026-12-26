@@ -1,6 +1,6 @@
 {
   "name": "biblioteca",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Aplicativo Web Local-First para organizar e documentar projetos de desenvolvimento com IA (vibecoding).",
   "scripts": {

@@ -93,24 +93,36 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
     }
   };
 
+  const countLabel =
+    screenshots.length === 1 ? '1 print salvo' : `${screenshots.length} prints salvos`;
+
   return (
     <div className="space-y-6">
       {/* Área de upload com clique, drag & drop e Ctrl+V */}
-      <section aria-labelledby="upload-section-heading" className="rounded-md bg-canvas p-5 sm:p-6 shadow-subtle space-y-4">
+      <section
+        aria-labelledby="upload-section-heading"
+        className="rounded-lg border border-hairline bg-canvas p-5 space-y-4"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="type-caption-mono uppercase tracking-wider text-mute">Galeria local</p>
-            <h2 id="upload-section-heading" className="text-base font-medium text-ink mt-0.5">
+            <p className="type-caption font-medium text-ink-muted">Galeria local</p>
+            <h2 id="upload-section-heading" className="type-heading-sm text-ink">
               Adicionar capturas de tela
             </h2>
           </div>
-          <span className="type-caption-mono rounded-full bg-canvas-soft-2 px-2.5 py-1 text-body">
-            PNG · JPG · WEBP · GIF (até 10 MB)
-          </span>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center rounded-md bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-deep tabular-nums whitespace-nowrap">
+              {countLabel}
+            </span>
+            <span className="type-caption rounded-md bg-surface-1 px-2.5 py-1 text-ink-muted whitespace-nowrap">
+              PNG · JPG · WEBP · GIF (até 10 MB)
+            </span>
+          </div>
         </div>
 
         <div>
-          <label htmlFor="screenshot-caption" className="block text-xs font-medium text-body mb-1.5">
+          <label htmlFor="screenshot-caption" className="block text-xs font-medium text-ink-muted mb-1.5">
             Título ou legenda (opcional — aplicado ao próximo envio ou Ctrl+V)
           </label>
           <input
@@ -118,8 +130,8 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
             type="text"
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
-            placeholder="Ex.: Protótipo v1 do dashboard"
-            className="w-full h-10 rounded-sm border border-hairline bg-canvas px-3 text-sm text-ink placeholder:text-mute focus:border-ink transition-colors"
+            placeholder="Ex.: Protótipo v2 do dashboard"
+            className="w-full h-9 rounded-md border border-hairline bg-canvas px-3 text-sm text-ink placeholder:text-ink-faint hover:border-ink-faint focus:border-primary transition-colors"
           />
         </div>
 
@@ -130,10 +142,10 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`rounded-md border border-dashed p-6 sm:p-8 text-center transition-colors ${
+          className={`rounded-lg border border-dashed p-6 sm:p-7 text-center transition-colors ${
             isDragging
-              ? 'border-ink bg-canvas-soft-2'
-              : 'border-hairline-strong/60 bg-canvas-soft hover:border-ink/50'
+              ? 'border-primary bg-primary-soft/30'
+              : 'border-hairline bg-surface-1/35 hover:border-ink-faint'
           }`}
         >
           <input
@@ -146,24 +158,24 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
             className="sr-only"
           />
 
-          <Upload className="mx-auto h-6 w-6 text-body mb-2.5" aria-hidden="true" />
+          <Upload className="mx-auto h-6 w-6 text-ink-muted mb-2" aria-hidden="true" />
           <p className="text-sm font-medium text-ink">
             {uploading ? 'Enviando imagem...' : 'Arraste imagens aqui ou cole com Ctrl+V'}
           </p>
-          <p className="text-xs text-body mt-1 mb-4">
+          <p className="text-xs text-ink-muted mt-1 mb-4">
             Você pode colar qualquer print direto da área de transferência nesta aba.
           </p>
 
           <label
             htmlFor="screenshot-file-input"
-            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-primary px-4 text-sm font-medium text-on-primary hover:bg-ink/90 transition-colors"
+            className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-ink px-4 text-sm font-medium text-canvas hover:bg-ink-soft transition-colors"
           >
             Selecionar arquivo
           </label>
         </div>
 
         {error && (
-          <p role="alert" className="rounded-sm bg-error-soft px-3 py-2 text-sm text-error-deep">
+          <p role="alert" className="rounded-md bg-accent-pink/30 px-3 py-2 text-sm text-[#8f1d1d]">
             {error}
           </p>
         )}
@@ -172,15 +184,19 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
       {/* Grid de prints */}
       <section aria-label="Prints salvos">
         {screenshots.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-hairline bg-canvas-soft p-10 text-center">
-            <ImageIcon className="mx-auto h-6 w-6 text-mute mb-3" aria-hidden="true" />
+          <div className="rounded-lg border border-dashed border-hairline bg-canvas p-10 text-center">
+            <ImageIcon className="mx-auto h-6 w-6 text-ink-faint mb-2.5" aria-hidden="true" />
             <p className="text-sm font-medium text-ink">Nenhum print salvo neste projeto.</p>
-            <p className="text-sm text-body mt-1">
-              Tire um print da tela e pressione <kbd className="font-mono text-xs px-1.5 py-0.5 rounded bg-canvas border border-hairline">Ctrl+V</kbd> para guardar aqui.
+            <p className="text-sm text-ink-muted mt-1">
+              Tire um print da tela e pressione{' '}
+              <kbd className="font-mono text-xs px-1.5 py-0.5 rounded-xs bg-surface-1 text-ink-soft">
+                Ctrl+V
+              </kbd>{' '}
+              para guardar aqui.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {screenshots.map((shot) => {
               const imageUrl = getUploadUrl(shot.file_path);
               const altText = shot.title
@@ -190,13 +206,13 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
               return (
                 <article
                   key={shot.id}
-                  className="group overflow-hidden rounded-md bg-canvas shadow-subtle transition-shadow hover:shadow-soft-stack flex flex-col"
+                  className="group overflow-hidden rounded-lg border border-hairline bg-canvas transition-colors hover:border-ink-faint flex flex-col"
                 >
                   <button
                     type="button"
                     onClick={() => setLightboxShot(shot)}
                     aria-label={`Abrir imagem ${shot.title || 'sem título'} em tela cheia`}
-                    className="relative aspect-video w-full overflow-hidden bg-canvas-soft-2 border-b border-hairline text-left"
+                    className="relative aspect-video w-full overflow-hidden bg-surface-1/60 border-b border-hairline/70 text-left"
                   >
                     <img
                       src={imageUrl}
@@ -206,7 +222,7 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary/85 text-on-primary opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-ink/80 text-canvas opacity-0 group-hover:opacity-100 transition-opacity"
                     >
                       <Maximize2 className="h-3.5 w-3.5" />
                     </span>
@@ -217,7 +233,7 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
                       <h3 className="text-sm font-medium text-ink truncate" title={shot.title}>
                         {shot.title || 'Captura sem título'}
                       </h3>
-                      <time className="type-caption-mono text-mute block mt-0.5">
+                      <time className="type-caption text-ink-faint block mt-0.5 tabular-nums">
                         {formatDateTime(shot.created_at)}
                       </time>
                     </div>
@@ -226,7 +242,7 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
                       type="button"
                       onClick={() => onDeleteScreenshot(shot.id)}
                       aria-label={`Excluir print ${shot.title || 'sem título'}`}
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-mute hover:bg-error-soft hover:text-error-deep transition-colors"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-faint hover:bg-accent-pink/25 hover:text-[#8f1d1d] transition-colors"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -238,40 +254,47 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
         )}
       </section>
 
-      {/* Lightbox em tela cheia */}
+      {/* Lightbox em tela cheia com título, data e fechamento por Escape */}
       {lightboxShot && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8">
           <button
             type="button"
             aria-label="Fechar visualização em tela cheia"
             onClick={() => setLightboxShot(null)}
-            className="fixed inset-0 bg-ink/80 backdrop-blur-[2px] cursor-default"
+            className="fixed inset-0 bg-ink/75 backdrop-blur-[2px] cursor-default"
           />
 
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="lightbox-title"
-            className="relative z-10 flex max-h-[90vh] max-w-5xl flex-col overflow-hidden rounded-lg bg-canvas shadow-modal"
+            className="relative z-10 flex max-h-[90vh] max-w-5xl flex-col overflow-hidden rounded-lg border border-hairline bg-canvas shadow-modal"
           >
             <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-3.5">
               <div className="min-w-0">
-                <h2 id="lightbox-title" className="text-sm font-medium text-ink truncate">
+                <h2 id="lightbox-title" className="text-sm font-semibold text-ink truncate">
                   {lightboxShot.title || 'Captura sem título'}
                 </h2>
-                <p className="type-caption-mono text-mute">{formatDateTime(lightboxShot.created_at)}</p>
+                <p className="type-caption text-ink-muted tabular-nums">
+                  {formatDateTime(lightboxShot.created_at)}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxShot(null)}
-                aria-label="Fechar lightbox"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas text-body hover:bg-canvas-soft-2 hover:text-ink transition-colors"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="hidden sm:inline-block type-caption text-ink-faint">
+                  Esc para fechar
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxShot(null)}
+                  aria-label="Fechar lightbox"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline bg-canvas text-ink-muted hover:bg-surface-1 hover:text-ink transition-colors"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="overflow-auto bg-canvas-soft-2 p-4 flex items-center justify-center">
+            <div className="overflow-auto bg-surface-1/50 p-4 flex items-center justify-center">
               <img
                 src={getUploadUrl(lightboxShot.file_path)}
                 alt={
@@ -279,7 +302,7 @@ export function ScreenshotsTab({ screenshots, onUploadScreenshot, onDeleteScreen
                     ? `Visualização ampliada: ${lightboxShot.title}`
                     : 'Visualização ampliada do print'
                 }
-                className="max-h-[74vh] w-auto max-w-full rounded-sm object-contain"
+                className="max-h-[74vh] w-auto max-w-full rounded-md object-contain"
               />
             </div>
           </div>

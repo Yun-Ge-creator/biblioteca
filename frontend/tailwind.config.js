@@ -5,52 +5,36 @@ export default {
     extend: {
       colors: {
         primary: 'var(--color-primary)',
-        'on-primary': 'var(--color-on-primary)',
+        'primary-soft': 'var(--color-primary-soft)',
+        'primary-deep': 'var(--color-primary-deep)',
+        'accent-pink': 'var(--color-accent-pink)',
+        'highlight-yellow': 'var(--color-highlight-yellow)',
+        'event-mint': 'var(--color-event-mint)',
+        'event-purple': 'var(--color-event-purple)',
+        'event-success': 'var(--color-event-success)',
+        'event-warning': 'var(--color-event-warning)',
         ink: 'var(--color-ink)',
-        body: 'var(--color-body)',
-        mute: 'var(--color-mute)',
-        hairline: 'var(--color-hairline)',
-        'hairline-strong': 'var(--color-hairline-strong)',
+        'ink-soft': 'var(--color-ink-soft)',
+        'ink-muted': 'var(--color-ink-muted)',
+        'ink-faint': 'var(--color-ink-faint)',
         canvas: 'var(--color-canvas)',
-        'canvas-soft': 'var(--color-canvas-soft)',
-        'canvas-soft-2': 'var(--color-canvas-soft-2)',
-        link: 'var(--color-link)',
-        'link-deep': 'var(--color-link-deep)',
-        'link-soft': 'var(--color-link-bg-soft)',
-        success: 'var(--color-success)',
-        error: 'var(--color-error)',
-        'error-soft': 'var(--color-error-soft)',
-        'error-deep': 'var(--color-error-deep)',
-        warning: 'var(--color-warning)',
-        'warning-soft': 'var(--color-warning-soft)',
-        'warning-deep': 'var(--color-warning-deep)',
-        violet: 'var(--color-violet)',
-        'violet-soft': 'var(--color-violet-soft)',
-        'violet-deep': 'var(--color-violet-deep)',
-        cyan: 'var(--color-cyan)',
-        'cyan-soft': 'var(--color-cyan-soft)',
-        'cyan-deep': 'var(--color-cyan-deep)',
-        'highlight-pink': 'var(--color-highlight-pink)',
-        'highlight-magenta': 'var(--color-highlight-magenta)'
+        'surface-1': 'var(--color-surface-1)',
+        hairline: 'var(--color-hairline)'
       },
       fontFamily: {
-        sans: ['Geist', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace']
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace']
       },
       borderRadius: {
+        none: '0px',
         xs: '4px',
         sm: '6px',
         md: '8px',
         lg: '12px',
-        xl: '16px',
-        'pill-sm': '64px',
-        pill: '100px'
+        xl: '32px',
+        full: '9999px'
       },
       boxShadow: {
-        hairline: 'var(--shadow-hairline)',
-        subtle: 'var(--shadow-subtle)',
-        'soft-stack': 'var(--shadow-soft-stack)',
-        'float-stack': 'var(--shadow-float-stack)',
         modal: 'var(--shadow-modal)'
       },
       maxWidth: {

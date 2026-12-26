@@ -1,775 +1,418 @@
 ---
 version: alpha
-name: Vercel Inspired
-website: "https://vercel.com"
-description: An inspired interpretation of Vercel's design language — a developer-platform brand whose surface is a stark black-and-ink duet on near-white canvas, broken at hero scale by a multi-color mesh gradient (cyan / blue / magenta / amber) that acts as the entire decorative system, paired with a custom geometric sans for headlines and a monospaced caption face for technical labels.
+name: "Amie"
+website: "https://www.amie.so"
+description: >-
+  A calendar and tasks app whose marketing site renders almost entirely in neutral grays — page chrome runs Inter at 14-16px on a near-white surface with hairline borders in light gray, and the only saturated chromatic moment above the fold is a single sky-blue pill CTA carrying the word "Get started" in the brand hex sky blue. Below the hero the product screenshots do all the color work: pastel pink, mint green, soft blue, sun yellow, and lavender event blocks tile the calendar grid, plus a friendly hand-drawn arrow underline scribbled in salmon pink under the "AI Note Taker" headline. The system uses 8px rounding as its default, 12px on cards, full pills on buttons, and trusts the product canvas to carry every accent the marketing chrome refuses to.
 
 seo:
-  title: "Vercel's Geist and Ink Design System for shadcn/ui"
-  metaDescription: "Ink #171717 on near-white, a cyan-blue-pink-amber mesh gradient at hero scale, and Geist with Geist Mono: Vercel's look for React, Next.js and AI tools."
+  title: "Amie Design System — Pastel Calendar Blocks, Sky-Blue CTA"
+  metaDescription: "Amie keeps its chrome gray Inter on near-white and lets pastel calendar blocks and one sky-blue pill carry the color. Tokens for React and AI tools."
   highlights:
-    - "Single ink primary — #171717 carries every CTA, never softened to a brand-blue or secondary accent"
-    - "One mesh gradient — cyan #50e3c2, blue #007cf0, pink #ff0080, amber #f9cb28 fused, used only at hero scale"
-    - "Two pill scales coexist — 100px marketing CTAs and 6px nav buttons, never mixed inside one screen"
-    - "Geist display caps at weight 600 — aggressive -2.4px tracking carries voice instead of heavier weights"
-    - "Stacked shadows over single drops — 4-12% black opacity layered with an inset hairline ring on every card"
+    - "Product-as-palette — the marketing chrome is monochrome Inter on near-white, while pastel event blocks (mint, pink, lavender, sky, sun) saturate the calendar screenshots"
+    - "Single sky-blue voltage — the brand hex appears just twice in the captured page, both as the pill CTA fill, the only saturated marketing element above the fold"
+    - "Hand-drawn salmon underline — the loop-scribbled arrow under the headline is the brand's playfulness signal, rendered in the same salmon pink as the wordmark dot"
+    - "Inter across every tier — display at 40-56px in weight 700, body at 16px in weight 400, button labels at 14px in weight 500, no second family"
+    - "8px default rounding plus full pill — cards at 12px, buttons at full pill, the calendar event blocks at 8px; no sharp 0-2px corners anywhere"
   tags:
-    - "Web Infrastructure & Hosting"
-    - "Developer Tools & IDEs"
-  lastUpdated: "2026-05-12"
+    - "Productivity & SaaS"
+  lastUpdated: "2026-05-18"
   author:
     name: "Dov Azencot"
     url: "https://x.com/dovazencot"
   opening: |
-    Vercel's design language is the dashboard marketing surface for a developer platform, written for engineers who already know the syntax. The page operates with one of the strictest stark systems on the web: a near-white #fafafa body, ink-near-black #171717 for type, and a 200-step gray scale where every divider, border, and disabled state lives on its own deliberate step. There is no brand-blue or marketing accent — the ink IS the brand. Conversion targets, dark bands, code mockups, and primary CTAs all share the same #171717 tone, polarity-flipped onto white when a section needs depth.
+    Amie's marketing site does something most calendar brands wouldn't dare: it renders the entire above-fold chrome in grayscale. The hero headline reads "AI Note Taker without a bot" with the second half wrapped in a soft yellow highlight; below it sit two buttons, only one of which is colored — a sky-blue pill carrying "Get started," paired with a transparent "Request a demo" sibling. Where Notion paints its hero with friendly multi-color object photography and Calendly leans on a saturated marine-blue chrome, Amie keeps the marketing surface almost entirely neutral and lets the product screenshots underneath do every chromatic job. The hand-drawn salmon-pink scribble arrow looping under the wordmark is the brand's only decorative moment in the page header itself.
 
-    This DESIGN.md packages the system into a single machine-readable file. Inside: 40 color tokens (including the three-pair Develop / Preview / Ship gradient stack), 15 typography styles across Geist and Geist Mono, 9 corner radii (from 0px to 9999px, with the 100px pill as the marketing-CTA signature), 12 spacing values stepping from 4px to a 192px section gap, and 40+ components from `nav-bar` to `pricing-card-featured` to the polarity-flipped `showcase-band-dark`. The format follows the Google Labs DESIGN.md spec — colors, typography, rounded, spacing, components, all token-referenced.
+    The DESIGN.md file packages the system into a machine-readable spec for React tooling. Inside: 14 color tokens — one sky-blue brand voltage, one salmon hand-drawn accent, four pastel event-block hues borrowed from the product, plus the grayscale chrome ladder; 11 typography tokens running Inter from a 56px / 700 display down to a 12px / 400 caption; 6 corner-radius tokens centered on 8px with a full-pill option for CTAs; 8 spacing values on a 4px base; and 14 component definitions covering the sky-blue pill primary button, the transparent secondary, the hairline-bordered cards, the calendar event blocks, and the inbox-style task rows.
 
-    Feed the file to Claude, Cursor, or Copilot when you need a React component that reads as Vercel rather than as a generic shadcn theme. The agent picks up the discipline — 100px pill CTAs, sentence-case headlines with -2.4px tracking, mono eyebrows above geometric-sans body, stacked shadows instead of heavy drops. Reference the tokens directly in Tailwind config, or use the spec as an audit checklist. The system is worth studying because of what it refuses: no second accent color, no display weight above 600, no gradient miniaturization. Restraint is the product.
+    Feed this file to an AI coding tool and it reproduces Amie's specific moves: grayscale Inter chrome on near-white, sky-blue voltage held to a single CTA above the fold, hand-drawn scribble decorations in salmon pink, and the pastel event-block palette reserved for the product canvas. The one move worth borrowing only if your product has a colorful canvas of its own: refuse to put any of those product colors into the marketing chrome. Amie gets away with the restraint because the screenshots beneath the fold are bright enough to carry it — most landing pages need to paint the chrome itself.
   related:
-    - href: "https://vercel.com/design"
-      title: "Vercel's design site"
-      description: "The Geist design system and brand resources direct from Vercel."
     - href: "/design"
       title: "Browse all design systems"
       description: "The full directory of DESIGN.md files on shadcn.io, with live mockups for each."
-    - href: "/blocks"
-      title: "React blocks for shadcn/ui"
-      description: "Production-ready hero, pricing, CTA, and dashboard sections built with the same Tailwind + shadcn primitives."
+    - href: "https://www.amie.so"
+      title: "Amie — official site"
+      description: "Amie's public marketing site — the source of truth for the live tokens captured in this file."
+    - href: "https://github.com/google-labs-code/design.md"
+      title: "The DESIGN.md specification"
+      description: "Google Labs' open spec for machine-readable design system files — the format this page is built on."
   questions:
     - id: "primary-color"
-      title: "What is Vercel's primary brand color?"
-      answer: "Vercel's primary is #171717 — a near-black ink, resolved from the `--ds-gray-1000` token. It carries every Sign Up pill, every marketing CTA, the polarity-flipped dark band, and most heading text on light surfaces. The brand has no traditional brand-blue accent; the link blue #0070f3 only surfaces inside inline body links and form-state semantics."
-    - id: "gradient"
-      title: "What is the brand mesh gradient and where should I use it?"
-      answer: "The signature decoration is a three-pair gradient stack: Develop (#007cf0 to #00dfd8), Preview (#7928ca to #ff0080), and Ship (#ff4d4d to #f9cb28). The three pairs fuse into a single multi-color mesh that floats behind the hero band and inside feature-band atmospheric backdrops. Treat it as one unified object — never crop to a single hue, never miniaturize to an icon, never reorder the stops. It lives at hero scale only."
+      title: "What is Amie's primary brand color?"
+      answer: "Amie's brand voltage is sky blue, captured at hex value 11a8ff and wired into the CSS as the blue-500 token. It appears just twice above the fold of the marketing page — both occurrences as the background fill of the primary pill CTA labeled Get started. Every other chromatic moment on the page belongs to the product screenshots underneath: mint green event blocks, salmon pink event blocks, sky-blue event blocks, sun-yellow highlights, and lavender meeting cards. The brand chrome itself is held to grayscale Inter typography on a near-white surface — the sky-blue pill is the only chromatic marketing element above the fold."
     - id: "typography"
-      title: "What typography does Vercel use, and what should I use if Geist isn't available?"
-      answer: "The system runs Geist for display, body, button, and label, and Geist Mono for terminal mockups, code blocks, and technical eyebrows. Geist sits at weights 400 / 500 / 600 only — the display ceiling is 600, never 700+. Display sizes track aggressively negative (-2.4px at 48px hero, -1.28px at 32px section). If Geist is unavailable, Inter with `font-feature-settings: 'ss01', 'ss02'` is the closest geometric-sans substitute; JetBrains Mono at 12–13px stands in for Geist Mono."
-    - id: "pill-scales"
-      title: "Why does the system use two different button radii?"
-      answer: "Vercel deliberately runs two pill scales side by side. Marketing CTAs (`button-primary`, `button-secondary`) use a 100px radius — fully pilled, ~48px tall. In-app nav buttons (`nav-cta-signup`, `nav-cta-login`, `nav-cta-ask-ai`) use a 6px square-ish radius — the brand's `--geist-radius`. The two scales never mix on the same screen; marketing surfaces stay pilled, app surfaces stay squared. Picking one and sticking with it is part of the voice."
-    - id: "elevation"
-      title: "How does Vercel handle elevation and shadows?"
-      answer: "The system stacks small shadows rather than dropping a single heavy one. Every elevated card combines an inset 1px hairline ring (`0 0 0 1px #00000014` inset) with 2–3 stacked offsets at 4–12% black opacity. The result is a card that reads as sitting on the page without feeling material-heavy. Five levels are documented — flat, inset hairline, subtle drop, soft stack, float stack, modal — each adds one more offset rather than blurring further."
+      title: "What typeface does Amie use, and what should I use as a substitute?"
+      answer: "Amie runs Inter across every typographic tier of the marketing site — display, heading, body, button, label. Display tops out at 56px in weight 700 with negative letter-spacing for the largest hero moments, 40px in weight 700 for section displays, and 20px in weight 600 for sub-section titles. Body sits at 16px in weight 400 with a 28px line-height for the long-form editorial paragraphs below the fold. Button labels are 14px in weight 500. Since Inter is already open-source and free, no substitution is necessary; the system uses the canonical CDN-hosted Inter family directly with a fallback to the Inter Fallback metric-matched stack."
+    - id: "event-block-colors"
+      title: "Why does Amie's screenshot use so many pastel colors when the brand is monochrome?"
+      answer: "The pastel hues — mint green, salmon pink, sky blue, sun yellow, lavender — are not brand accents. They are user-assignable event-block colors inside the Amie product, drawn from the broader pastel palette wired into the page CSS as gray, blue, green, pink, yellow, and purple custom-property families. Each calendar event a user creates can be tinted with one of these hues, and the marketing screenshots show the product with a representative sample of every option lit up at once. Outside the screenshots, none of these colors appear in the marketing chrome — the system is monochrome grayscale Inter wherever it is the brand speaking rather than the product."
+    - id: "scribble-underline"
+      title: "What is the hand-drawn underline under the Amie headline?"
+      answer: "The salmon-pink scribbled arrow looping under the words without a bot in the hero headline is a hand-drawn SVG illustration, not a CSS underline. It is the brand's single playfulness signal in the page chrome — the visual equivalent of a wink. The color is the same warm salmon pink wired into the page CSS as the amie-pink custom property, also used as the small dot under the wordmark in the upper-left corner. Hand-drawn marks like this are a recurring move across friendly productivity brands, but Amie uses exactly one of them on the page — a deliberate restraint."
     - id: "use-in-project"
-      title: "Can I use this DESIGN.md to build my own React project?"
-      answer: "Yes — the file is structured for direct ingestion by Claude, Cursor, or any AI tool that reads token-based design specs. The agent will reproduce Vercel's restraint (ink-only primary, mesh gradient at hero scale only, Geist at weight 600 max) instead of inventing a generic shadcn theme. Every color hex, typography size, radius, and spacing value is a quoted token you can paste straight into Tailwind config, CSS variables, or a custom component library."
+      title: "Can I use this DESIGN.md to build my own calendar marketing site?"
+      answer: "Yes — the file is designed to be fed into Claude, Cursor, or any AI tool that reads structured design tokens. The agent will reproduce Amie's specific moves: grayscale Inter chrome on near-white canvas, single sky-blue pill CTA, hand-drawn salmon-pink scribble decoration, and 8px default rounding with a full-pill option for the CTA. You can also reference the tokens directly: every hex, font name, radius, and spacing value is a quoted scalar you can paste into Tailwind config or CSS variables. One caveat: the product-as-palette move only works if your product has its own colorful canvas — for a marketing site without that visual support, you may want to bring more chrome color into the chrome itself."
+
+mockups:
+  - "marketing-hero"
+  - "dashboard-card-grid"
 
 colors:
-  primary: "#171717"
-  on-primary: "#ffffff"
-  ink: "#171717"
-  body: "#4d4d4d"
-  mute: "#888888"
-  hairline: "#ebebeb"
-  hairline-strong: "#a1a1a1"
+  primary: "#11a8ff"
+  primary-soft: "#cfeeff"
+  primary-deep: "#2c76a0"
+  accent-pink: "#f6a6a6"
+  highlight-yellow: "#ffd700"
+  event-mint: "#ccf4da"
+  event-purple: "#a050ff"
+  event-success: "#01ca45"
+  event-warning: "#fe6600"
+  ink: "#000000"
+  ink-soft: "#262626"
+  ink-muted: "#5c5c5c"
+  ink-faint: "#a0a0a0"
   canvas: "#ffffff"
-  canvas-soft: "#fafafa"
-  canvas-soft-2: "#f5f5f5"
-  link: "#0070f3"
-  link-deep: "#0761d1"
-  link-bg-soft: "#d3e5ff"
-  success: "#0070f3"
-  error: "#ee0000"
-  error-soft: "#f7d4d6"
-  error-deep: "#c50000"
-  warning: "#f5a623"
-  warning-soft: "#ffefcf"
-  warning-deep: "#ab570a"
-  violet: "#7928ca"
-  violet-soft: "#d8ccf1"
-  violet-deep: "#4c2889"
-  cyan: "#50e3c2"
-  cyan-soft: "#aaffec"
-  cyan-deep: "#29bc9b"
-  highlight-pink: "#ff0080"
-  highlight-magenta: "#eb367f"
-  gradient-develop-start: "#007cf0"
-  gradient-develop-end: "#00dfd8"
-  gradient-preview-start: "#7928ca"
-  gradient-preview-end: "#ff0080"
-  gradient-ship-start: "#ff4d4d"
-  gradient-ship-end: "#f9cb28"
-  selection-bg: "#171717"
-  selection-fg: "#f2f2f2"
+  surface-1: "#ebebeb"
+  hairline: "#cdcdcd"
 
 typography:
   display-xl:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 48px
-    fontWeight: 600
-    lineHeight: 48px
-    letterSpacing: -2.4px
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 56px
+    fontWeight: 700
+    lineHeight: 64px
+    letterSpacing: "-0.7px"
   display-lg:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 32px
-    fontWeight: 600
-    lineHeight: 40px
-    letterSpacing: -1.28px
-  display-md:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 32px
-    letterSpacing: -0.96px
-  display-sm:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 54.4px
+    letterSpacing: "-0.5px"
+  heading-md:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
     fontSize: 20px
     fontWeight: 600
     lineHeight: 28px
-    letterSpacing: -0.6px
+    letterSpacing: "-0.5px"
+  heading-sm:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 28px
+    letterSpacing: "-0.003px"
   body-lg:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 18px
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 16px
     fontWeight: 400
     lineHeight: 28px
-    letterSpacing: 0px
+    letterSpacing: "-0.003px"
   body-md:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 16px
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 400
-    lineHeight: 24px
-  body-md-strong:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 16px
-    fontWeight: 500
-    lineHeight: 24px
+    lineHeight: 20px
+    letterSpacing: "-0.003px"
   body-sm:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 20px
-    letterSpacing: -0.28px
-  body-sm-strong:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 14px
-    fontWeight: 500
-    lineHeight: 20px
-    letterSpacing: -0.28px
-  caption:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 16px
-  caption-mono:
-    fontFamily: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace
-    fontSize: 12px
-    fontWeight: 400
-    lineHeight: 16px
-  code:
-    fontFamily: Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
     fontSize: 13px
     fontWeight: 400
-    lineHeight: 20px
-  button-md:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
+    lineHeight: 19.5px
+    letterSpacing: "-0.003px"
+  label-md:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 500
     lineHeight: 20px
-  button-lg:
-    fontFamily: Geist, Inter, system-ui, -apple-system, sans-serif
-    fontSize: 16px
+    letterSpacing: "-0.003px"
+  caption:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 15.84px
+    letterSpacing: "-0.003px"
+  button-md:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 14px
     fontWeight: 500
-    lineHeight: 24px
+    lineHeight: 20px
+    letterSpacing: "-0.003px"
+  nav-link:
+    fontFamily: "Inter, \"Inter Fallback\", system-ui, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 28px
+    letterSpacing: "-0.003px"
 
 rounded:
-  none: 0px
-  xs: 4px
-  sm: 6px
-  md: 8px
-  lg: 12px
-  xl: 16px
-  pill-sm: 64px
-  pill: 100px
-  full: 9999px
+  none: "0px"
+  xs: "4px"
+  sm: "6px"
+  md: "8px"
+  lg: "12px"
+  xl: "32px"
+  full: "9999px"
 
 spacing:
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  2xl: 40px
-  3xl: 48px
-  4xl: 64px
-  5xl: 96px
-  6xl: 128px
-  section: 192px
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  base: "16px"
+  lg: "20px"
+  xl: "24px"
+  2xl: "32px"
+  3xl: "48px"
 
 components:
-  nav-bar:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    height: 64px
-    padding: "{spacing.sm} {spacing.lg}"
-  nav-link:
-    textColor: "{colors.body}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs} {spacing.sm}"
-  nav-cta-signup:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.body-sm-strong}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.xs}"
-    height: 28px
-  nav-cta-login:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm-strong}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.xs}"
-    height: 28px
-  nav-cta-ask-ai:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.hairline}"
-    typography: "{typography.body-sm-strong}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.xs}"
-    height: 28px
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-lg}"
-    rounded: "{rounded.pill}"
-    padding: "0px {spacing.sm}"
+    textColor: "{colors.canvas}"
+    typography: "{typography.button-md}"
+    rounded: "{rounded.md}"
+    padding: "6px 16px"
+    height: "32px"
   button-secondary:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.button-lg}"
-    rounded: "{rounded.pill}"
-    padding: "0px {spacing.sm}"
-  button-primary-sm:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.button-md}"
-    rounded: "{rounded.pill}"
-    padding: "0px {spacing.xs}"
-  button-secondary-sm:
-    backgroundColor: "{colors.canvas}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.button-md}"
-    rounded: "{rounded.pill}"
-    padding: "0px {spacing.xs}"
-  tab-ghost:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.pill-sm}"
-    padding: "0px {spacing.md}"
-  icon-button-circular:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.hairline}"
-    rounded: "{rounded.full}"
-  card-marketing:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
     rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-  card-marketing-large:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  card-soft:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-  template-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.md}"
-  code-editor-mockup:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.code}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-  form-input:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
+    padding: "6px 16px"
+    height: "32px"
     borderColor: "{colors.hairline}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.sm}"
-    height: 40px
-  form-input-sm:
+  top-nav:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
-    borderColor: "{colors.hairline}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.sm}"
-    height: 32px
-  form-input-lg:
-    backgroundColor: "{colors.canvas}"
+    typography: "{typography.nav-link}"
+    padding: "12px 28px"
+  nav-link:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    borderColor: "{colors.hairline}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
-    padding: "0px {spacing.sm}"
-    height: 48px
-  badge-secondary:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.body}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.full}"
-    padding: "0px {spacing.xs}"
-  pricing-card:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  pricing-card-featured:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  logo-strip:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.body}"
-    typography: "{typography.body-sm}"
-    padding: "{spacing.lg} {spacing.xl}"
-  hero-band:
-    backgroundColor: "{colors.canvas}"
+    typography: "{typography.nav-link}"
+    padding: "6px 12px"
+  hero-heading:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.display-xl}"
-    padding: "{spacing.4xl} {spacing.lg}"
-  feature-mesh-band:
-    backgroundColor: "{colors.canvas}"
+  section-heading:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.display-lg}"
-    padding: "{spacing.5xl} {spacing.lg}"
-  showcase-band-light:
-    backgroundColor: "{colors.canvas-soft}"
+  sub-heading:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    typography: "{typography.display-lg}"
-    padding: "{spacing.5xl} {spacing.lg}"
-  showcase-band-dark:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    typography: "{typography.display-lg}"
-    padding: "{spacing.5xl} {spacing.lg}"
-  footer:
+    typography: "{typography.heading-md}"
+  body-paragraph:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.body-lg}"
+  inline-highlight:
+    backgroundColor: "{colors.highlight-yellow}"
+    textColor: "{colors.ink}"
+    typography: "{typography.display-xl}"
+    rounded: "{rounded.xs}"
+    padding: "0px 4px"
+  card:
     backgroundColor: "{colors.canvas}"
-    textColor: "{colors.body}"
-    typography: "{typography.body-sm}"
-    padding: "{spacing.4xl} {spacing.lg}"
-  link-inline:
-    textColor: "{colors.link}"
+    textColor: "{colors.ink}"
     typography: "{typography.body-md}"
-  banner-marketing:
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.body}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs} {spacing.sm}"
-
-  # ─── Examples (illustrative) — auto-derived; resolve any TO_FILL markers below ───
-  ex-pricing-tier:
-    description: "Default tier card. Mirrors pricing-card chrome on canvas-soft surface with a hairline border."
-    backgroundColor: "{colors.canvas-soft}"
-    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "16px"
     borderColor: "{colors.hairline}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  ex-pricing-tier-featured:
-    description: "Featured tier — polarity-flipped to ink primary with white text and white CTA."
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  ex-product-selector:
-    description: "What's Included summary card — repurposed for the brand's GPU / inference / Pro feature tiers."
-    backgroundColor: "{colors.canvas-soft}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-  ex-cart-drawer:
-    description: "Subscription summary — line items per add-on (NOT a literal e-commerce cart)."
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.lg}"
-    item-divider: "{colors.hairline}"
-  ex-app-shell-row:
-    description: "Sidebar nav row. Active state uses brand primary as a left-edge indicator bar."
-    backgroundColor: "{colors.canvas}"
-    activeIndicator: "{colors.primary}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.xs} {spacing.sm}"
-  ex-data-table-cell:
-    description: "Mirrors the brand's table chrome. Header uses caption-mono uppercase mono; body uses body-sm."
-    headerBackground: "{colors.canvas-soft}"
-    headerTypography: "{typography.caption-mono}"
-    bodyTypography: "{typography.body-sm}"
-    cellPadding: "{spacing.xs} {spacing.sm}"
-    rowBorder: "{colors.hairline}"
-  ex-auth-form-card:
-    description: "Sign-in / sign-up card. Mirrors card-marketing-large chrome with form-input primitives inside."
-    backgroundColor: "{colors.canvas-soft}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  ex-modal-card:
-    description: "Modal dialog surface — same chrome as card-marketing-large with Level 5 modal shadow."
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xl}"
-  ex-empty-state-card:
-    description: "Empty-state illustration frame. Generous padding on canvas-soft."
-    backgroundColor: "{colors.canvas-soft}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.3xl}"
-    captionTypography: "{typography.body-md}"
-  ex-toast:
-    description: "Toast notification surface — flat-cornered card-marketing chrome with Level 4 shadow."
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.sm} {spacing.md}"
+  event-block-mint:
+    backgroundColor: "{colors.event-mint}"
+    textColor: "{colors.ink-soft}"
     typography: "{typography.body-sm}"
-
+    rounded: "{rounded.md}"
+    padding: "4px 8px"
+  event-block-sky:
+    backgroundColor: "{colors.primary-soft}"
+    textColor: "{colors.primary-deep}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.md}"
+    padding: "4px 8px"
+  text-input:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "8px 12px"
+    height: "36px"
+    borderColor: "{colors.hairline}"
 ---
 
 ## Overview
 
-Vercel is a developer-platform brand — the page is a deployment dashboard's marketing surface, written for engineers who already know the syntax. It earns that posture with one of the cleanest stark systems on the web: near-white `{colors.canvas-soft}` (`#fafafa`) body background, ink-near-black `{colors.ink}` (`#171717`) text, a 200-step gray scale that gives every divider, border, and disabled state its own deliberate step. The only place the brand introduces color at marketing scale is the multi-stop mesh gradient (`{colors.gradient-develop-start}` `#007cf0` → `{colors.gradient-preview-end}` `#ff0080` → `{colors.gradient-ship-start}` `#ff4d4d` → `{colors.cyan}` `#50e3c2` / magenta / amber) that floats in atmospheric backdrops, never miniaturized to a swatch. That gradient is the entire decoration system.
+Amie's marketing site does something most calendar brands wouldn't try. **Product-as-palette.** The chrome above the fold is rendered almost entirely in grayscale Inter on a near-white canvas — even the section displays below the hero ("Within 47 seconds: Share summary. Keep CRM updated. Plan action items. Schedule next meeting.") sit in muted gray ink with a single yellow inline highlight wrapped around the time phrase. Where Notion paints its hero with multi-color object photography and Calendly leans on a saturated marine-blue chrome, Amie holds chromatic restraint in the brand surface and lets the product screenshots underneath carry every saturated moment — the pastel event blocks tile the calendar grid in mint, salmon, sky, sun yellow, and lavender, but none of those colors appear in the marketing chrome itself.
 
-Type is the second decisive voice. The brand's own custom geometric sans (Geist) carries display, body, button — everything narrative — at weight 600 for display, 500 for buttons, 400 for body. A matching monospaced face (Geist Mono) carries technical labels: terminal mockups, code blocks, sometimes filename captions. Headlines are sentence-case with aggressive negative letter-spacing (`-2.4px` at 48 px hero) — the brand never letter-spaces positively, never goes uppercase outside of mono labels.
+The single chromatic move above the fold is the sky-blue pill carrying "Get started" — `{colors.primary}` (#11a8ff) used twice on the captured page, both as the background of the primary button. Its sibling "Request a demo" is transparent with the same dimensions. The hand-drawn salmon-pink scribble looping under the "without a bot" half of the hero headline is the brand's one playfulness signal — `{colors.accent-pink}` (#f6a6a6), the same warm tone used for the small dot under the wordmark in the upper-left corner.
 
-Surfaces use a four-step ladder: `{colors.canvas}` (`#ffffff` pure white for cards), `{colors.canvas-soft}` (`#fafafa` 98% — the page body), `{colors.canvas-soft-2}` (`#f5f5f5` 95% occasional inset region), `{colors.primary}` (`#171717` deep ink-near-black used as the polarity-flipped band when a section needs the dark mode treatment). Shadows are exceptionally subtle — every elevated card carries a stacked shadow built from `0px 1px 1px #00000005` + `0px 2px 2px #0000000a` + an inset border. Cards never float on heavy drop-shadow; they sit on the page held by hairline + soft glow.
+Typography is Inter across every tier — display at 56px / 700 with -0.7px tracking on the hero, 40px / 700 for the section displays, 20px / 600 for sub-section titles, 16px / 400 for the body paragraphs that fill the long-form editorial rows. There is no second family. The hero h1 at 56px / 700 is the loudest typographic moment in the system — heavier than Spline or Stripe would use at the same size, but the surrounding chrome is so muted that the weight reads as confident rather than shouted.
 
 **Key Characteristics:**
-- A single black-ink primary CTA `{colors.primary}` (`#171717`) carries every conversion target, paired with white-on-white `button-secondary` for the secondary action. The brand uses 100 px pill shape for marketing CTAs and a tight 6 px square shape for in-app nav buttons.
-- A multi-stop mesh gradient (cyan-blue-magenta-amber) is the only decorative chrome — used at hero scale and inside feature-band atmospheric backdrops. It is the brand.
-- Every section eyebrow and small label uses the monospace face `{typography.caption-mono}` or `{typography.code}`; everything else is in the geometric sans.
-- Subtle stacked-shadow elevation — three offsets layered with 4-12 % black opacity — never a single heavy drop-shadow.
-- A complete 100–1000 gray + blue + red + amber + green + teal + purple + pink color scale exists as a system token set, but the marketing surface uses only the `100`, `1000`, and `700`-level tones; the rest stay in the design-system tokens for in-product surfaces.
-- An "Active CPU" pricing rhythm: `pricing-card` lays out 3-up on the pricing page with `pricing-card-featured` (Pro tier) polarity-flipped to `{colors.primary}` (`#171717`) against white-card siblings.
+- Grayscale Inter chrome on near-white canvas (`{colors.canvas}` — #ffffff) — the marketing surface refuses to carry product color.
+- Single sky-blue voltage (`{colors.primary}` — #11a8ff) reserved for the primary pill CTA above the fold. Two captured occurrences, both as background fill.
+- Hand-drawn salmon-pink scribble (`{colors.accent-pink}` — #f6a6a6) underlines the second half of the hero headline — the brand's only decorative chrome move.
+- Sun-yellow inline highlight (`{colors.highlight-yellow}` — #ffd700) wraps the time-phrase in the section display, reading as a marker-pen emphasis rather than a UI background.
+- Pastel event-block palette (mint, salmon, sky, sun, lavender) appears only inside product screenshots — never as marketing chrome.
+- 8px default radius with a full-pill option for CTAs and a 12px tier for cards; no sharp 0-2px corners anywhere.
+- Hairline cards on `{colors.hairline}` (#cdcdcd) borders — the dominant structural color, present 565 times in the captured page, almost entirely as borders.
+- Inter Fallback is wired as the secondary stack, metric-matched so the swap is invisible during font load.
 
 ## Colors
 
-### Brand & Accent
-- **Ink** (`{colors.primary}` — `#171717`): The single primary CTA color. Black-near-pure ink that carries every Sign Up pill, every footer CTA, the dark-band polarity-flip. Used as text color throughout the page on light surfaces. (Resolved from `--ds-gray-1000`.)
-- **Cyan** (`{colors.cyan}` — `#50e3c2`): A signature mint-cyan used in the brand gradient and inside Geist-system spotlight tokens. Visible inside the hero gradient stops.
-- **Highlight Pink** (`{colors.highlight-pink}` — `#ff0080`): The brand's highlight magenta, used as the high-saturation stop in the preview-gradient pair.
-- **Violet** (`{colors.violet}` — `#7928ca`): The deep purple used as the start of the preview-gradient and inside developer-console highlights.
-- **Link Blue** (`{colors.link}` — `#0070f3`): The brand's primary link color and the legacy `--geist-success` semantic.
+### Brand
+
+- **Sky Primary** (`{colors.primary}` — #11a8ff): frequency 12. Used as text (3), bg (8), gradient (1). The single brand voltage — fills the pill CTA above the fold, the event-block sky-blue tint in calendar screenshots, and inline link accents. Maps to the blue-500 token in the page CSS.
+- **Sky Soft** (`{colors.primary-soft}` — #cfeeff): frequency 3. Used as background. The pale-sky tint applied to product event blocks; not used in marketing chrome.
+- **Sky Deep** (`{colors.primary-deep}` — #2c76a0): frequency 2. Used as text. The deep-sky tone used for high-contrast text inside sky-tinted event blocks.
+- **Hand-drawn Salmon** (`{colors.accent-pink}` — #f6a6a6): captured as the amie-pink CSS custom property. The hand-drawn scribble arrow under the hero headline and the small dot under the wordmark. The brand's single playfulness signal.
+- **Highlight Yellow** (`{colors.highlight-yellow}` — #ffd700): frequency 1. Used as background. The marker-pen inline highlight wrapping the time phrase in the section display; not a standalone color anywhere else.
+
+### Event Blocks (product surface)
+
+- **Event Mint** (`{colors.event-mint}` — #ccf4da): frequency 4. Used as background. The mint-green event-block tint in calendar screenshots — one of the user-assignable event colors.
+- **Event Purple** (`{colors.event-purple}` — #a050ff): frequency 2. Used as text and border in product event chips. Maps to the purple-500 token.
+- **Event Success** (`{colors.event-success}` — #01ca45): frequency 2. Used as text and border. The green chip color for completed tasks and confirmed meetings.
+- **Event Warning** (`{colors.event-warning}` — #fe6600): frequency 1. Used as text. The orange tone for delayed or warning states in the product surface.
 
 ### Surface
-- **Canvas** (`{colors.canvas}` — `#ffffff`): The pure-white card / dialog / modal surface.
-- **Canvas Soft** (`{colors.canvas-soft}` — `#fafafa`): The default page background — 98 % white. Almost every section sits on this tone.
-- **Canvas Soft 2** (`{colors.canvas-soft-2}` — `#f5f5f5`): A slightly deeper inset surface for "code editor inner background", template-card hover states, and dropdown menus.
-- **Hairline** (`{colors.hairline}` — `#ebebeb`): 1 px dividers — table rows, card borders, input borders.
-- **Hairline Strong** (`{colors.hairline-strong}` — `#a1a1a1`): The 500-level gray, used as the slightly-stronger divider on light bands and as the deemphasized text color.
+
+- **Canvas** (`{colors.canvas}` — #ffffff): frequency 52. The page floor and card surfaces — pure white. There is no off-white tier in the marketing chrome.
+- **Surface-1** (`{colors.surface-1}` — #ebebeb): frequency 5. The very-light gray used as a subtle alternative surface on inbox-style rows and section dividers below the fold.
 
 ### Text
-- **Ink** (`{colors.ink}` — `#171717`): Every heading and body paragraph on light surfaces.
-- **Body** (`{colors.body}` — `#4d4d4d`): Secondary text — sub-headings, body captions, nav-link inactive text, footer column body.
-- **Mute** (`{colors.mute}` — `#888888`): Lowest-priority text — placeholder text, fine print, low-key labels.
-- **On Primary** (`{colors.on-primary}` — `#ffffff`): All text on `{colors.primary}` (`#171717`) surfaces.
 
-### Semantic
-- **Success / Link** (`{colors.success}` — `#0070f3`): The brand's legacy success indicator doubles as the primary link color. Visible underline-on-hover for inline body links.
-- **Link Deep** (`{colors.link-deep}` — `#0761d1`): The pressed / visited tone for inline links.
-- **Link Bg Soft** (`{colors.link-bg-soft}` — `#d3e5ff`): Soft pastel blue fill for "what's new" pill banners and informational badges.
-- **Error** (`{colors.error}` — `#ee0000`): Validation red for destructive actions and form errors.
-- **Error Soft** (`{colors.error-soft}` — `#f7d4d6`): Soft pastel red for destructive-state backgrounds.
-- **Error Deep** (`{colors.error-deep}` — `#c50000`): Pressed / deep destructive state.
-- **Warning** (`{colors.warning}` — `#f5a623`): Caution / pending status indicator.
-- **Warning Soft** (`{colors.warning-soft}` — `#ffefcf`) / **Warning Deep** (`{colors.warning-deep}` — `#ab570a`): Background + pressed variants.
+- **Ink** (`{colors.ink}` — #000000): frequency 485 — 406 as text, the dominant text color. Pure black, used for the hero h1, nav labels, section displays, and primary body emphasis. Amie does not soften ink the way many friendly-productivity systems do.
+- **Ink Soft** (`{colors.ink-soft}` — #262626): wired as the foreground custom property. A near-black tone for content inside product event blocks where pure black would read too heavy against the pastel fill.
+- **Ink Muted** (`{colors.ink-muted}` — #5c5c5c): frequency 71 — entirely as text. The secondary running-text tone used in body paragraphs below the fold. Wired as the secondary CSS variable.
+- **Ink Faint** (`{colors.ink-faint}` — #a0a0a0): frequency 23 — entirely as text. The tertiary tone used for metadata, timestamps, and footnote rows. Wired as the tertiary CSS variable.
 
-### Brand Gradient
-The brand's signature decoration is a three-pair gradient stack:
-- **Develop** (`{colors.gradient-develop-start}` `#007cf0` → `{colors.gradient-develop-end}` `#00dfd8`) — the blue-to-teal pair used to mark the "deploy" / "develop" rhythm.
-- **Preview** (`{colors.gradient-preview-start}` `#7928ca` → `{colors.gradient-preview-end}` `#ff0080`) — the violet-to-pink pair used for "preview" surfaces.
-- **Ship** (`{colors.gradient-ship-start}` `#ff4d4d` → `{colors.gradient-ship-end}` `#f9cb28`) — the coral-to-amber pair used for "ship" surfaces.
+### Hairlines
 
-The three pairs collapse into a single multi-color mesh gradient when used as the hero atmospheric backdrop. Treat the gradient as one unified object — do not crop down to a single color, do not reorder the stops, and do not miniaturize. Used at hero scale only.
+- **Hairline** (`{colors.hairline}` — #cdcdcd): frequency 565 — 557 as border, 7 as bg, 1 as text. The dominant structural color, used for card outlines, section dividers, input field borders, and the calendar grid lines. The system is essentially mono-hairline.
 
 ## Typography
 
 ### Font Family
-Two custom faces carry the entire system:
 
-1. **A custom geometric sans** (extracted as `Geist`) for every display, body, button, link, and label. Weights 400 / 500 / 600 are the working set; the face never appears in 700 or heavier. Display sizes are tracked aggressively negative (`-2.4 px` at 48 px hero, `-1.28 px` at 32 px section); body stays at neutral or slightly-negative tracking.
-2. **A custom monospaced face** (extracted as `Geist Mono`) for terminal mockups, code blocks, and small mono-caption labels — anything that wants to signal "technical." Weight 400 only at 12 – 13 px. Tracking neutral.
-
-A condensed display sans (`Space Grotesk`) is loaded as a third face for occasional editorial moments but does not render as the primary face anywhere in the captured surfaces.
+The system runs **Inter** for every typographic tier, with `Inter Fallback` as the metric-matched secondary stack and `system-ui, sans-serif` as the safety net. There is no separate display family, serif, or monospace voice anywhere on the captured page; one variable-weight sans does the entire job. The font is loaded via Google Fonts in the page head and applied to every text-bearing element through the body inheritance chain.
 
 ### Hierarchy
 
-| Token | Size | Weight | Line Height | Letter Spacing | Use |
-|---|---|---|---|---|---|
-| `{typography.display-xl}` | 48px | 600 | 48px | -2.4px | Hero headline ("Build and deploy on the AI Cloud."). |
-| `{typography.display-lg}` | 32px | 600 | 40px | -1.28px | Section headlines ("Your frontend, delivered.", "A compute model for all workloads."). |
-| `{typography.display-md}` | 24px | 600 | 32px | -0.96px | Card-cluster headlines, pricing-tier names. |
-| `{typography.display-sm}` | 20px | 600 | 28px | -0.6px | Inline display micro-headings. |
-| `{typography.body-lg}` | 18px | 400 | 28px | 0 | Lead paragraphs under section headlines. |
-| `{typography.body-md}` | 16px | 400 | 24px | 0 | Default body paragraph. |
-| `{typography.body-md-strong}` | 16px | 500 | 24px | 0 | Bolded inline body. |
-| `{typography.body-sm}` | 14px | 400 | 20px | -0.28px | Secondary body, nav-link text, button-md labels. |
-| `{typography.body-sm-strong}` | 14px | 500 | 20px | -0.28px | Nav CTA labels, table-row emphasis. |
-| `{typography.caption}` | 12px | 400 | 16px | 0 | Footer secondary lines, badge labels. |
-| `{typography.caption-mono}` | 12px | 400 | 16px | 0 | Section eyebrows and label captions that want a technical voice. |
-| `{typography.code}` | 13px | 400 | 20px | 0 | Inline code, terminal mockups, command snippets. |
-| `{typography.button-md}` | 14px | 500 | 20px | 0 | Small / nav-scale button labels. |
-| `{typography.button-lg}` | 16px | 500 | 24px | 0 | Marketing-scale pill button labels. |
+| Token | Size | Weight | Line Height | Use |
+|---|---|---|---|---|
+| `{typography.display-xl}` | 56px | 700 | 64px | Hero h1 ("AI Note Taker without a bot") |
+| `{typography.display-lg}` | 40px | 700 | 54.4px | Section displays ("Within 47 seconds…") |
+| `{typography.heading-md}` | 20px | 600 | 28px | Sub-section titles ("Summarize any meeting, without a bot") |
+| `{typography.heading-sm}` | 16px | 600 | 28px | Card titles and small headings |
+| `{typography.body-lg}` | 16px | 400 | 28px | Default running text in editorial body paragraphs |
+| `{typography.body-md}` | 14px | 400 | 20px | Compact body text inside cards and inboxes |
+| `{typography.body-sm}` | 13px | 400 | 19.5px | Caption rows beneath event blocks and metadata |
+| `{typography.label-md}` | 14px | 500 | 20px | Button labels, nav-link emphasis, small chip text |
+| `{typography.caption}` | 12px | 400 | 15.84px | Timestamps, footnotes, very small labels |
+| `{typography.button-md}` | 14px | 500 | 20px | Primary and secondary button labels |
+| `{typography.nav-link}` | 16px | 400 | 28px | Top-nav link labels |
 
 ### Principles
-- **Negative tracking is part of the voice.** Display sizes use aggressive `-2.4` to `-0.6` px tracking. Reverting to default tracking breaks the brand.
-- **Sentence-case headlines, period-terminated.** Headlines like "Build and deploy on the AI Cloud." end with a deliberate period — that punctuation is part of the brand's voice.
-- **Mono for the technical layer only.** Section eyebrows, code blocks, terminal mockups. Body paragraphs never set in mono.
-- **Weight 600 is the display ceiling.** The geometric sans never appears at 700 / 800. The brand reads as a calmer system because of this.
+
+Display weight is 700 — heavier than Spline (500), Stripe (300), or Cloudflare (500) would use at the same size, but the surrounding marketing chrome is so muted that the weight reads as friendly confidence rather than a SaaS shout. Body and headings share Inter at modest weights (400 / 500 / 600), with weight 700 reserved for the two largest display moments above and below the fold. Negative letter-spacing (-0.5px to -0.7px) tightens the display tier; the body tier sits at -0.003px, an effectively zero tracking value that hints at the system's preference for tight typographic rhythm without making the body letters touch.
 
 ### Note on Font Substitutes
-The two primary faces are proprietary (custom-cut for the brand). Open-source substitutes:
-- **Geometric sans** — *Inter* (400 / 500 / 600) is the closest stylistic match; `font-feature-settings: "ss01", "ss02"` enables the geometric alternates. *Satoshi* is a passable second choice.
-- **Monospace** — *JetBrains Mono* (400) at 12 – 13 px matches the technical voice. *IBM Plex Mono* is the second-best option.
+
+Inter is free and open-source via Google Fonts. No substitution is required. If you cannot self-host Inter, the system stack `system-ui, -apple-system, sans-serif` will fall back to the host operating system's native UI sans — San Francisco on macOS / iOS, Segoe UI on Windows, Roboto on Android. The metric-matched `Inter Fallback` stack the page declares is automatically generated by the Next.js font loader and is invisible to end users.
 
 ## Layout
 
 ### Spacing System
-- **Base unit**: 4 px. The brand's `--geist-space` token is exactly 4 px and every captured value is a multiple of 4.
-- **Tokens**: `{spacing.xxs}` 4 px · `{spacing.xs}` 8 px · `{spacing.sm}` 12 px · `{spacing.md}` 16 px · `{spacing.lg}` 24 px · `{spacing.xl}` 32 px · `{spacing.2xl}` 40 px · `{spacing.3xl}` 48 px · `{spacing.4xl}` 64 px · `{spacing.5xl}` 96 px · `{spacing.6xl}` 128 px · `{spacing.section}` 192 px.
-- **Section padding**: marketing bands use `{spacing.4xl}` to `{spacing.5xl}` top/bottom. Hero bands stretch to `{spacing.section}` to give the mesh gradient room to breathe.
-- **Card interior padding**: marketing cards sit at `{spacing.lg}` to `{spacing.xl}`; template-grid cards stay tighter at `{spacing.md}` because they sit in a denser grid.
-- **Inline gap**: button rows, nav rows, and chip rows use `{spacing.sm}` to `{spacing.md}` between siblings. The brand's `--geist-gap` is exactly 24 px.
+
+- **Base unit:** 4px, with 8px as the dominant module — the 8px gap appears 57 times in the captured page.
+- **Tokens:** `{spacing.xs}` 4px · `{spacing.sm}` 8px · `{spacing.md}` 12px · `{spacing.base}` 16px · `{spacing.lg}` 20px · `{spacing.xl}` 24px · `{spacing.2xl}` 32px · `{spacing.3xl}` 48px.
+- **Section padding (vertical):** ~192px between major hero-and-feature bands — the largest single padding value in the captured CSS.
+- **Card internal padding:** `{spacing.base}` (16px) for the editorial cards and event-block popovers.
+- **Button padding:** 6×16 for the primary and secondary pill CTAs; 12×28 for the larger header buttons.
 
 ### Grid & Container
-- **Max width**: ~1400 px (`--ds-page-width`); the legacy `--geist-page-width` is 1200 px and still appears on some marketing surfaces. Content centers with horizontal gutters of `{spacing.lg}` 24 px on desktop, `{spacing.md}` 16 px on mobile.
-- **Column patterns**:
-  - Three-feature row: 3-up at desktop, 1-up at mobile (rows like "Web Apps / Composable Commerce / Multi-tenant Platforms").
-  - Tab pill row: 5-up centered row of `tab-ghost` pills.
-  - Template-grid cluster: 5-up at desktop, scaling to 1-up at mobile.
-  - Pricing tier grid: 3-up at desktop with the middle tier polarity-flipped.
-  - Logo strip: ~5 logos wide, single row.
 
-### Whitespace Philosophy
-The mesh gradient does most of the heavy decorative lifting; whitespace separates the bands. Section spacing is generous — `{spacing.4xl}` to `{spacing.5xl}` between bands lets the gradient breathe. Inside a card, the headline/paragraph stack is tight (`{spacing.xs}` 8 px gap), then a wider gap before the CTA cluster. The page reads as engineered — large gaps + tight interior, never the other way around.
+- **Max content width:** ~720px on the hero headline + sub-paragraph stack, expanding to ~960px on the full-width product screenshots.
+- **Hero:** centered headline with the hand-drawn scribble arrow looping under the second half, two pill CTAs centered below.
+- **Feature rows:** alternating left-image / right-text rows with the product screenshot doing the visual labor and the text held in a narrow column to the side.
+- **Inbox-style sections:** vertical stack of rows with hairline-bordered cards inset on a near-white surface.
 
-### Responsive Strategy
+### Rhythm
 
-#### Breakpoints
+The page alternates between **near-empty marketing bands** (hero, section displays, transition rows) and **dense product screenshots** (calendar grids, inbox lists, meeting note panes). The empty bands carry typography only; the dense bands carry the brand's chromatic personality. The result is a strong vertical accordion — wide breathing between bands, packed content inside each product screenshot.
 
-| Name | Width | Key Changes |
-|---|---|---|
-| Mobile | < 600px | Hero stacks; nav collapses to hamburger; 3-up feature grids drop to 1-up; tab pill row enables horizontal scroll. |
-| Tablet | 600–959px | 3-up grids drop to 2-up; nav still horizontal. |
-| Desktop | 960–1199px | Full 3-up grids; pricing 3-up. |
-| Wide | 1200–1399px | Container caps at 1400 px content width. |
-| Ultra-wide | ≥ 1400px | Content stays centered at 1400 px; bands stretch edge-to-edge in color but content holds the max-width. |
+## Elevation
 
-#### Touch Targets
-The `button-primary` pill renders at ~32 px tall in nav and ~48 px tall in marketing contexts. Marketing CTAs comfortably meet WCAG AAA at all breakpoints; nav buttons inflate touch area through `{spacing.xs}` padding on mobile to meet the 44 × 44 px floor.
+The system has essentially **no shadow tier** outside the product surface. The CSS declares two shadow variables (`--shadow-wysiwyg-inner` at 4% black opacity, `--shadow-wysiwyg-outer` at 12% black opacity) but they are scoped to the WYSIWYG editor inside the product, not to the marketing chrome. The marketing cards and event blocks lift off the page floor by hairline borders alone — `{colors.hairline}` (#cdcdcd) at 1px is the only elevation device on the brand surface.
 
-#### Collapsing Strategy
-- **Nav**: full link row + Ask AI / Log In / Sign Up pills at desktop. Collapses to logo + hamburger at mobile with the menu opening as a full-overlay.
-- **Hero**: mesh gradient stays centered; headline + body stack vertically at all breakpoints (the brand doesn't use a split-hero pattern).
-- **Three-feature row**: 3-up → 2-up → 1-up at the breakpoints above; cards keep their `{rounded.md}` 8 px shape across all viewports.
-- **Pricing card grid**: 3-up at desktop, vertical stack at mobile with `pricing-card-featured` always sitting in the middle.
-- **Template grid**: 5-up → 3-up → 2-up → 1-up. Each `template-card` keeps its 16:9 aspect on the image.
-
-#### Image Behavior
-- **Mesh gradient**: rendered as inline SVG or canvas-painted gradient; scales fluidly with the hero container; never crops, never tiles.
-- **Customer logos**: rendered as monochrome SVGs in the logo strip; consistent 24 px height.
-- **Code editor mockup**: dark `{colors.primary}` (`#171717`) rectangle with mono text rendered inside; treated as an image at the layout level.
-- **Template thumbnails**: 16:9 landscape inside `{rounded.md}` card chrome; lazy-loaded; consistent grayscale palette in the placeholder state.
-
-## Elevation & Depth
-
-| Level | Treatment | Use |
-|---|---|---|
-| Level 0 — Flat | No shadow, no border. | Full-bleed hero bands and the polarity-flipped dark sections. |
-| Level 1 — Inset Hairline | `0 0 0 1px #00000014` inset 1 px border. | Default card chrome — the brand's universal "you can see this card" cue. |
-| Level 2 — Subtle Drop | `0px 1px 1px #00000005, 0px 2px 2px #0000000a` plus inset hairline. | Slightly elevated cards (template-grid, marketing-card). |
-| Level 3 — Soft Stack | `0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a` plus inset hairline. | The "medium" elevation — feature-grid cards. |
-| Level 4 — Float Stack | `0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a` plus inset hairline. | "Large" elevation — pricing cards, callout panels. |
-| Level 5 — Modal | `0px 1px 1px #00000005, 0px 8px 16px -4px #0000000a, 0px 24px 32px -8px #0000000f` plus inset hairline. | Modal / dialog surfaces and dropdown menus. |
-
-The brand uses STACKED shadows — multiple small offsets layered to fake natural light — never a single 8-px-blur generic drop. Inset hairline rings are always added so the card edge stays crisp.
-
-### Decorative Depth
-- **Mesh gradient as atmospheric depth**: the hero's multi-stop gradient is the brand's only "atmospheric" effect — applied as a flat 2-D backdrop rather than a 3-D illustration.
-- **Polarity-flipped dark band as section-depth**: switching the surface from `{colors.canvas-soft}` (`#fafafa`) to `{colors.primary}` (`#171717` the deep ink) is the brand's chief depth cue between bands.
-- **Inset-shadow + drop-shadow combo**: the cards' combination of an inset 1 px ring and a multi-stop drop produces a "card sits on the page" effect without ever feeling material-heavy.
+- **Flat (no shadow):** hero, section displays, editorial body — the entire marketing chrome.
+- **Hairline lift:** cards, inbox rows, calendar grid cells all use a single 1px `{colors.hairline}` border to mark their boundaries.
+- **Product elevation:** the WYSIWYG editor inside the screenshots carries a soft black-alpha shadow, but only inside the product canvas — never in brand chrome.
 
 ## Shapes
 
-### Border Radius Scale
+The radius scale is **soft-default plus full pill**:
 
-| Token | Value | Use |
-|---|---|---|
-| `{rounded.none}` | 0px | Full-bleed hero / footer bands. |
-| `{rounded.xs}` | 4px | Tightest inline pill — the `nav-cta-signup` 6-px-radius button (mapped to `xs/sm`). |
-| `{rounded.sm}` | 6px | The brand's `--geist-radius` token — base UI radius for in-app buttons, form inputs, dropdown menus. |
-| `{rounded.md}` | 8px | The brand's `--geist-marketing-radius` token — feature cards, template cards. |
-| `{rounded.lg}` | 12px | Slightly larger card chrome (pricing-card variants). |
-| `{rounded.xl}` | 16px | Largest card chrome — when a card hosts a hero image cap. |
-| `{rounded.pill-sm}` | 64px | Tab-ghost pills inside the "AI Apps / Web Apps / Ecommerce / Marketing / Platforms" row. |
-| `{rounded.pill}` | 100px | The marketing CTA pill — `button-primary`, `button-secondary`, "Start Deploying" pill. |
-| `{rounded.full}` | 9999px | Icon-button circular containers, nav-link ghost pills. |
+- `{rounded.none}` 0px — only on flush-edged calendar grid cells inside the product.
+- `{rounded.xs}` 4px — small UI surfaces (inline highlight wrap, tag chips).
+- `{rounded.sm}` 6px — secondary buttons in tight spaces.
+- `{rounded.md}` 8px — the dominant radius, used for the primary button, event blocks, and most card corners. Appears 25 times in the captured page.
+- `{rounded.lg}` 12px — cards and larger surfaces. Appears 29 times — the most-used radius value.
+- `{rounded.xl}` 32px — large hero illustration containers and the rounded-rectangle full-width screenshot frames.
+- `{rounded.full}` 9999px — pill CTAs (17 captured occurrences), avatar circles, and the round category chips beneath the hero.
 
-### Photography Geometry
-- **Mesh gradient**: full-bleed 2-D atmospheric backdrop, never cropped to a frame; treated as the page's wallpaper.
-- **Customer logos**: monochrome SVG, consistent 24 px height in a flex row.
-- **Code editor mockup**: 16:10 dark rectangle, `{rounded.md}` corners.
-- **Template thumbnails**: 16:9 landscape inside `{rounded.md}` chrome.
-- **Showcase imagery**: 2:1 or 16:9 inside `{rounded.lg}` to `{rounded.xl}` chrome with a stacked shadow.
+There is no sharp 0-2px tier in the marketing chrome. Even the smallest UI surfaces start at 4-6px. The combination of 8px default and full pill is what gives the system its softness without tipping into the cushy 24-32px rounding that more playful productivity brands use.
 
 ## Components
 
-### Buttons
+**`button-primary`** — The signature CTA. Sky-blue `{colors.primary}` fill, white text, `{rounded.md}` 8px radius, 6×16 padding, 32px height. "Get started" is the canonical instance, sitting next to the transparent "Request a demo" sibling beneath the hero headline.
 
-**`button-primary`** — the canonical 100-px-radius black pill, marketing scale.
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), label set in `{typography.button-lg}`, padding `0px {spacing.sm}` 12 px, shape `{rounded.pill}` 100 px. Renders ~48 px tall when paired with the marketing flex layout.
+**`button-secondary`** — Transparent fill with black text and a 1px hairline border. `{rounded.md}` radius, same 6×16 padding and 32px height as the primary, giving the two CTAs identical silhouette.
 
-**`button-secondary`** — the white pill paired with the black primary inside marketing bands.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), same typography + padding as `button-primary`, shape `{rounded.pill}`.
+**`top-nav`** — White `{colors.canvas}` surface with the wordmark + salmon dot on the left, "Features / Pricing" links in the center, "Login" link and a sky-blue "Get started" pill on the right. No background fill or shadow, no bottom border — the nav blends into the page floor.
 
-**`button-primary-sm`** — the smaller-scale primary pill used inside nav and pricing-card CTAs.
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), label set in `{typography.button-md}` (14 px / 500), shape `{rounded.pill}`.
+**`nav-link`** — Transparent background, black text in `{typography.nav-link}`, 6×12 padding. The smallest nav surfaces in the system.
 
-**`button-secondary-sm`** — the smaller-scale white pill paired with `button-primary-sm`.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), same typography + shape as `button-primary-sm`.
+**`hero-heading`** — Black text on the transparent canvas, `{typography.display-xl}` (56px / 700). The hand-drawn salmon scribble loops under the trailing portion of the heading; the underline is an inline SVG, not a CSS pseudo-element.
 
-**`tab-ghost`** — the centered-row tab pill ("AI Apps / Web Apps / Ecommerce / Marketing / Platforms").
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), label set in `{typography.body-sm}`, padding `0px {spacing.md}`, shape `{rounded.pill-sm}` 64 px.
+**`section-heading`** — Muted gray text at `{typography.display-lg}` (40px / 700) for the section displays beneath the hero — color desaturated to keep the section displays subordinate to the hero h1.
 
-**`icon-button-circular`** — the circular icon container (often a "?" or arrow inside).
-- Background `{colors.canvas}` (`#ffffff`), dark icon, 1 px solid hairline border, shape `{rounded.full}`.
+**`sub-heading`** — Black text at `{typography.heading-md}` (20px / 600) for sub-section titles like "Summarize any meeting, without a bot" and "No more bot in your calls."
 
-**Nav CTAs:**
+**`body-paragraph`** — Muted ink (`{colors.ink-muted}`) running text at `{typography.body-lg}` (16px / 400). The editorial body style used for long-form sections under the fold.
 
-**`nav-cta-signup`** — the small black "Sign Up" button in the nav row.
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), label `{typography.body-sm-strong}`, padding `0px {spacing.xs}`, height 28 px, shape `{rounded.sm}` 6 px (the brand's `--geist-radius`).
+**`inline-highlight`** — The sun-yellow `{colors.highlight-yellow}` background wrapping the time phrase in the section display ("Within 47 seconds"). Reads as a marker-pen emphasis rather than a UI element; uses `{rounded.xs}` 4px and 0×4 horizontal padding.
 
-**`nav-cta-login`** — the white "Log In" button in the nav.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), same typography / height / shape as `nav-cta-signup`.
+**`card`** — White `{colors.canvas}` surface, 1px hairline border, `{rounded.lg}` 12px radius, 16px internal padding. The default content card on the marketing surface; holds editorial body text, testimonials, and feature explanations.
 
-**`nav-cta-ask-ai`** — the small "Ask AI" button with a faint border.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), 1 px solid `{colors.hairline}` (`#ebebeb`) border (extracted as `0px solid rgb(235, 235, 235)`), same typography / height / shape.
+**`event-block-mint`** / **`event-block-sky`** — Pastel-filled event blocks borrowed from the product surface. Both use `{rounded.md}` 8px radius and 4×8 padding; the mint variant uses `{colors.event-mint}` fill with soft-ink text, the sky variant uses `{colors.primary-soft}` fill with deep-sky text. Shown in marketing only via product screenshots.
 
-### Cards & Containers
+**`text-input`** — White surface, black text, 1px hairline border, `{rounded.md}` 8px radius, 8×12 padding, 36px height. Form fields in the inbox-style task rows.
 
-**`card-marketing`** — the canonical marketing feature card (3-up section cards).
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), padding `{spacing.lg}` 24 px, shape `{rounded.md}` 8 px (the `--geist-marketing-radius`). Carries Level 3 soft-stack shadow.
+## Do's and Don'ts
 
-**`card-marketing-large`** — the larger marketing card used for "compute model" / "AI Gateway" callouts.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), padding `{spacing.xl}`, shape `{rounded.lg}` 12 px. Carries Level 4 float-stack shadow.
+**Do** keep the sky-blue voltage to exactly one moment above the fold. The system has a single chromatic brand element on the marketing surface (the "Get started" pill); multiplying it into multiple sky-blue elements would dilute the only chromatic marketing signal on the page.
 
-**`card-soft`** — the soft-tinted card used inside cluster groups (lighter than canvas-soft).
-- Background `{colors.canvas-soft}` (`#fafafa`), text `{colors.ink}` (`#171717`), padding `{spacing.lg}`, shape `{rounded.md}`.
+**Do** let the product screenshots carry every saturated color — mint, salmon, sky, sun yellow, lavender — and refuse to lift those colors into the marketing chrome. The product-as-palette move is what makes the chrome read as the brand and the screenshots read as the product; mixing the two collapses the distinction.
 
-**`template-card`** — the deploy-template card in the "Deploy your first app" grid.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), padding `{spacing.md}` 16 px, shape `{rounded.md}` 8 px. Hosts a 16:9 thumbnail at the top.
+**Do** use Inter at weight 700 for the display tier even though it is heavier than the dev-tools convention. The surrounding chrome is muted enough that 700 reads as friendly confidence; dropping to 500 would lose the editorial weight that the headline carries.
 
-**`code-editor-mockup`** — the dark code-preview surface inside marketing bands.
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), body in `{typography.code}` (13 px / Geist Mono), padding `{spacing.lg}` 24 px, shape `{rounded.md}` 8 px.
+**Do** render the hand-drawn salmon-pink scribble (`{colors.accent-pink}` — #f6a6a6) as an inline SVG, not a CSS underline. The scribble is a loop-arrow, not a straight line, and the warmth of the salmon hue is critical to reading the mark as friendly rather than corrective.
 
-**`pricing-card`** — the default pricing-tier card.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), padding `{spacing.xl}` 32 px, shape `{rounded.lg}` 12 px. Inside: tier name in `{typography.display-md}`, price in `{typography.display-xl}`, feature list in `{typography.body-md}` rows, CTA at the bottom.
+**Don't** use `{colors.event-mint}`, `{colors.event-purple}`, `{colors.event-success}`, or `{colors.event-warning}` anywhere in marketing chrome. They are product event-block tints (the user-assignable color palette inside the calendar), not brand accents. Using them on a CTA or section header would read as random secondary colors and break the product-as-palette discipline.
 
-**`pricing-card-featured`** — the polarity-flipped "Pro" tier card.
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), same shape + padding as `pricing-card`. CTA inverts to `button-secondary-sm` (white pill on black card).
+**Don't** use `{colors.hairline}` (#cdcdcd) as a background fill or text color — it is a border-only token (557 of 565 captured occurrences are borders). For a light surface, use `{colors.canvas}` or `{colors.surface-1}` instead.
 
-### Inputs & Forms
+**Don't** swap `{colors.canvas}` from pure `#ffffff` to a warmer off-white. The system explicitly uses pure white as the page floor; warming it toward cream would compete with the salmon-pink hand-drawn accent and muddy the only warm color in the brand chrome.
 
-**`form-input`** — the canonical text input.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), 1 px solid `{colors.hairline}` (`#ebebeb`) border, body in `{typography.body-sm}` (14 px), padding `0px {spacing.sm}`, height 40 px (the brand's `--geist-form-height`), shape `{rounded.sm}` 6 px.
-
-**`form-input-sm`** — small-height variant (32 px tall) for tight forms.
-- Same as `form-input` but height 32 px (the `--geist-form-small-height`).
-
-**`form-input-lg`** — large-height variant (48 px tall) for hero CTAs.
-- Same as `form-input` but height 48 px (the `--geist-form-large-height`); body in `{typography.body-md}` 16 px.
-
-### Navigation
-
-**`nav-bar`** — the sticky top nav.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), height 64 px (the brand's `--header-height`), padding `{spacing.sm} {spacing.lg}`. Layout: logo left, link row center, "Ask AI / Log In / Sign Up" cluster right.
-
-**`nav-link`** — the centered link row inside `nav-bar`.
-- Text `{colors.body}` (`#4d4d4d`), set in `{typography.body-sm}`, padding `{spacing.xs} {spacing.sm}`, shape `{rounded.full}` (ghost pill — visible only on hover or active, but the radius is documented).
-
-**`footer`** — the bottom 4-column nav.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.body}` (`#4d4d4d`), padding `{spacing.4xl} {spacing.lg}`. Eyebrow column labels in `{typography.caption-mono}` (uppercase mono effect); link rows in `{typography.body-sm}`.
-
-### Signature Components
-
-**`hero-band`** — the white hero with the mesh gradient backdrop.
-- Background `{colors.canvas}` (`#ffffff`) (or `{colors.canvas-soft}` `#fafafa` on some surfaces), text `{colors.ink}` (`#171717`), padding `{spacing.4xl} {spacing.lg}`. Inside: a small mono badge above the headline, the headline in `{typography.display-xl}` (sentence-case, period-terminated), a body lead in `{typography.body-lg}`, then a CTA row with `button-primary` + `button-secondary`. The mesh gradient sits behind, scaled to occupy roughly the top half of the band.
-
-**`feature-mesh-band`** — the secondary section that hosts a mesh-gradient atmospheric backdrop with feature copy on top.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.ink}` (`#171717`), padding `{spacing.5xl} {spacing.lg}`. Section headline in `{typography.display-lg}`; supporting body in `{typography.body-md}`.
-
-**`showcase-band-light`** — a soft-canvas section ("Deploy your first app in seconds").
-- Background `{colors.canvas-soft}` (`#fafafa`), text `{colors.ink}` (`#171717`), padding `{spacing.5xl} {spacing.lg}`.
-
-**`showcase-band-dark`** — the polarity-flipped dark band ("A compute model for all workloads").
-- Background `{colors.primary}` (`#171717`), text `{colors.on-primary}` (`#ffffff`), padding `{spacing.5xl} {spacing.lg}`. Section headline in `{typography.display-lg}` (white on black). Often contains a `code-editor-mockup` flush with the band.
-
-**`logo-strip`** — the customer-logo wrapping row near the top of the page.
-- Background `{colors.canvas}` (`#ffffff`), text `{colors.body}` (`#4d4d4d`), padding `{spacing.lg} {spacing.xl}`. Logos rendered as monochrome SVGs at consistent height.
-
-**`badge-secondary`** — the small inline metadata pill ("New", "Beta", "Live").
-- Background `{colors.canvas-soft}` (`#fafafa`), text `{colors.body}` (`#4d4d4d`), body in `{typography.caption}`, padding `0px {spacing.xs}`, shape `{rounded.full}`.
-
-**`banner-marketing`** — the "Introducing X" announcement pill at the top of pages.
-- Background `{colors.canvas-soft}` (`#fafafa`), text `{colors.body}` (`#4d4d4d`), body in `{typography.body-sm}`, padding `{spacing.xs} {spacing.sm}`, shape `{rounded.full}`.
-
-**`link-inline`** — body-copy inline links.
-- Text `{colors.link}` (`#0070f3`), body in `{typography.body-md}`, underlined.
-
-### Examples (illustrative)
-
-> Auto-derived kit-mirror demonstration surfaces (`scripts/derive-examples-block.mjs`). Each `ex-*` entry references brand-native primitives so downstream consumers (`/preview-design`, `/generate-kit`) re-skin the same 10 surfaces consistently. `TO_FILL` markers indicate missing primitives — resolve in the LLM judgment pass.
-
-**`ex-pricing-tier`** — Default Pricing tier card. Re-uses feature-card chrome with brand canvas-soft surface.
-- Properties: `backgroundColor`, `textColor`, `borderColor`, `rounded`, `padding`
-
-**`ex-pricing-tier-featured`** — Featured/highlighted tier — polarity-flipped surface (dark fill + light text in light mode, light fill + dark text in dark mode).
-- Properties: `backgroundColor`, `textColor`, `rounded`, `padding`
-
-**`ex-product-selector`** — What's Included summary card — re-purposed for SaaS / B2B verticals (NOT a literal product gallery).
-- Properties: `backgroundColor`, `rounded`, `padding`
-
-**`ex-cart-drawer`** — Subscription summary — re-purposed for SaaS / B2B (line items per add-on, not literal cart).
-- Properties: `backgroundColor`, `rounded`, `padding`, `item-divider`
-
-**`ex-app-shell-row`** — Sidebar nav row inside the App Shell example. Active state uses brand primary as the indicator.
-- Properties: `backgroundColor`, `activeIndicator`, `rounded`, `padding`
-
-**`ex-data-table-cell`** — Default data-table th + td chrome. Header uses mono-caps eyebrow typography; body uses body-sm.
-- Properties: `headerBackground`, `headerTypography`, `bodyTypography`, `cellPadding`, `rowBorder`
-
-**`ex-auth-form-card`** — Sign-in / sign-up card. Re-uses feature-card chrome with text-input primitives inside.
-- Properties: `backgroundColor`, `rounded`, `padding`
-
-**`ex-modal-card`** — Modal dialog surface — same chrome as feature-card with elevated shadow.
-- Properties: `backgroundColor`, `rounded`, `padding`
-
-**`ex-empty-state-card`** — Empty-state illustration frame.
-- Properties: `backgroundColor`, `rounded`, `padding`, `captionTypography`
-
-**`ex-toast`** — Toast notification surface — feature-card shape + medium shadow.
-- Properties: `backgroundColor`, `rounded`, `padding`, `typography`
+**Don't** add a sharp 0-2px corner radius tier. The system's default is 8px with a full pill option; introducing 2px or 0px would feel borrowed from a dev-tools system (Vercel, Linear) rather than from Amie's softer productivity identity.
 
 ## Known Gaps
 
-- **Hover-state colors:** The brand uses subtle hover transitions on nav links and cards (typically a faint background fill shift toward `{colors.canvas-soft-2}` `#f5f5f5`), but precise per-component hover tokens are not captured here.
-- **Focus rings:** Form inputs darken their border on focus, but the exact focus-ring color and width (whether `{colors.link}` `#0070f3` or an ink-tinted ring) is not documented.
-- **Loading skeletons:** Vercel's skeleton placeholders (used in dashboard tables and template grids) shimmer in `{colors.canvas-soft-2}` `#f5f5f5` to `{colors.hairline}` `#ebebeb`, but the animation timing and stop tokens are not captured.
-- **Dashboard / in-product surfaces:** This DESIGN.md covers the public marketing page. The Vercel dashboard's denser inner surfaces — deployment tables, log viewers, project sidebars — use the same `{colors.primary}` `#171717` + Geist Mono vocabulary but with tighter spacing and additional gray-scale steps not captured here.
-- **Full gray scale:** The 100–1000 gray scale (and the parallel blue / red / amber / green / teal / purple / pink scales) exists as a system token set, but only the marketing-surface tones (`100`, `1000`, `700`-level) are documented; the in-product step values are not.
+- **Hover, focus, and disabled states:** the captured surfaces carry resting states only. The full state matrix for the primary pill, secondary button, and text input is not exposed in the marketing chrome.
+- **Dark mode:** the captured page is light-only. A dark variant exists inside the product editor (the CSS declares gray tokens up to gray-950 and night-mode shadow variables) but is not represented here.
+- **Form validation states:** the inbox-style task input carries its resting style; error / success / loading states live inside the product and are not exposed in marketing.
+- **Motion:** the hero scribble may animate on load (loop-trace SVG draw) but the spec captures end-state values only. Animation timing, easing, and stagger live in the live product surface.
+- **Mobile / responsive tokens:** the captured page is the desktop render. Tablet and mobile breakpoints likely shift the display sizes downward but are not represented in the extracted token list.
+- **Product surfaces:** this DESIGN.md captures the marketing site only. The Amie product (the calendar, inbox, and meeting-notes app) carries a much richer token system — the CSS exposes per-event-color custom-property families across blue, green, pink, purple, lime, rose, amber, indigo, fuchsia, teal, cyan — that is not represented here.
+- **Wordmark + scribble vector source:** the marks are rendered as inline SVG inside the page but the source vectors are not part of the design-token surface.

@@ -10,13 +10,13 @@ Seus projetos experimentais, prints de tela, caminhos locais e prompts estratég
 
 ---
 
-## Funcionalidades (MVP v0.1)
+## Funcionalidades (v0.2)
 
-- **Dashboard de Projetos**: visão geral em cards com status (`Ativo`, `Pausado`, `Concluído`), tags, resumo e contadores de entradas, prints e prompts.
-- **Linha do Tempo**: diário cronológico por projeto com categorias visuais (`Atualização`, `Bug`, `Decisão`, `Nota`).
-- **Galeria de Prints**: upload por clique, arrastar e soltar (*drag & drop*) ou colagem direta da área de transferência com `Ctrl+V`, além de visualização em tela cheia (*lightbox*).
-- **Cofre de Prompts**: biblioteca organizada com título, objetivo, texto em fonte monoespaçada, edição rápida e botão de **Copiar com 1 clique**.
-- **Acessibilidade**: interface construída com HTML semântico, suporte a teclado (`Escape` para fechar modais/lightbox) e validada com `eslint-plugin-jsx-a11y`.
+- **Dashboard de Projetos**: barra discreta de KPIs (`Total de Projetos`, `Ativos`, `Notas`, `Prints`, `Prompts`) com `tabular-nums`, busca rápida, filtro por status (`Ativo`, `Pausado`, `Concluído`) e cards com data relativa da última atualização, tags limitadas com `+N` e atalho para copiar o caminho local.
+- **Linha do Tempo**: diário cronológico por projeto com filtro por tipo (`Todos`, `Atualização`, `Bug`, `Decisão`, `Nota`) e busca textual simples.
+- **Galeria de Prints**: contador de prints, upload por clique, arrastar e soltar (*drag & drop*) ou colagem direta com `Ctrl+V`, além de visualização em tela cheia (*lightbox*) com título, data e fechamento por `Escape`.
+- **Cofre de Prompts**: busca por título, objetivo ou conteúdo, bloco monoespaçado limpo, edição rápida e botão de **Copiar com 1 clique** com feedback `"Copiado!"`.
+- **Acessibilidade**: HTML semântico, navegação por teclado e validação obrigatória com `eslint-plugin-jsx-a11y`.
 
 ---
 
@@ -34,29 +34,30 @@ biblioteca/
 │       ├── api/            # Cliente HTTP para a API local
 │       ├── components/     # Modais, badges, abas, cards e lightbox
 │       ├── pages/          # Dashboard e página de detalhes do projeto
+│       ├── utils/          # Formatação de datas relativas, tags e metadados visuais
 │       └── index.css       # Tokens visuais mapeados a partir do DESIGN.md
 ├── data/                   # Gerado localmente (ignorado no Git)
 │   ├── biblioteca.db       # Banco SQLite local
 │   └── uploads/            # Imagens enviadas pelo usuário
-├── DESIGN.md               # Referência oficial do sistema visual (Vercel Inspired)
-└── package.json            # Scripts unificados de desenvolvimento e lint
+├── DESIGN.md               # Referência oficial do sistema visual (Amie)
+└── package.json            # Scripts unificados de desenvolvimento, lint e build
 ```
 
 ---
 
-## Identidade Visual (`DESIGN.md`)
+## Identidade Visual (`DESIGN.md` — Amie)
 
-A interface segue o arquivo [`DESIGN.md`](./DESIGN.md) preservado na raiz do repositório:
+A partir da `v0.2`, a interface segue o design system **Amie** definido no [`DESIGN.md`](./DESIGN.md) da raiz:
 
-- **Paleta**: fundo suave `#fafafa`, cards em `#ffffff`, tinta principal `#171717`, bordas sutis `#ebebeb` e acentos semânticos controlados (`#0070f3`, `#f5a623`, `#ee0000`, `#7928ca`, `#50e3c2`), com o gradiente atmosférico *Develop / Preview / Ship* reservado à faixa de abertura.
-- **Tipografia**: `Geist` (pesos 400, 500 e 600, com *tracking* negativo nos títulos) e `Geist Mono` para metadados técnicos, caminhos e blocos de prompt, carregadas gratuitamente via Google Fonts.
-- **Elevação**: sombras empilhadas sutis combinadas com anel interno de `1px` (*inset hairline*).
+- **Filosofia (*Product-as-palette*)**: chrome da aplicação em branco puro (`#ffffff`), tinta preta (`#000000`), cinzas neutros (`#262626`, `#5c5c5c`, `#a0a0a0`) e bordas estruturais hairline (`#cdcdcd`), reservando a cor saturada para um único CTA principal em Sky Primary (`#11a8ff`), o ponto/rabisco salmão (`#f6a6a6`) e blocos pastel de conteúdo (`#ccf4da`, `#cfeeff`, `#a050ff`, `#fe6600`, `#01ca45`).
+- **Tipografia**: `Inter` (`400`, `500`, `600`, `700`) em toda a interface e `JetBrains Mono` para blocos de prompt e caminhos locais, carregadas gratuitamente via Google Fonts.
+- **Formas e elevação**: superfície plana com elevação por bordas `1px` (`#cdcdcd`), raio padrão de `8px` em botões/inputs, `12px` em cards e pílula completa (`9999px`) no CTA principal e filtros.
 
 ---
 
 ## Pré-requisitos
 
-- **Node.js 22.5+** (recomendado Node.js 24+ ou 26+, que já inclui o módulo nativo `node:sqlite` sem precisar de compiladores C++ no Windows).
+- **Node.js 22.5+** (recomendado Node.js 24+ ou 26+, que já inclui o módulo nativo `node:sqlite` sem exigir compiladores C++ no Windows).
 - **npm** (incluído com o Node.js).
 
 ---
@@ -94,6 +95,19 @@ npm run lint
 ```bash
 npm run build
 ```
+
+---
+
+## Changelog
+
+### v0.2
+- Migração completa do sistema visual para o novo `DESIGN.md` (**Amie**: fundo `#ffffff`, bordas `#cdcdcd`, CTA único `#11a8ff`, detalhes em `#f6a6a6`, badges pastel e tipografia `Inter` + `JetBrains Mono`).
+- Dashboard mais compacto com remoção do botão `+ Novo Projeto` duplicado, barra de KPIs discretos (`Total de Projetos`, `Ativos`, `Notas`, `Prints`, `Prompts`) em `tabular-nums`, data/hora relativa nos cards e atalho rápido para copiar o caminho local.
+- Página do projeto evoluída com filtro por tipo e busca textual na Linha do Tempo, contador explícito de prints na Galeria e busca por título/objetivo/conteúdo no Cofre de Prompts.
+
+### v0.1
+- MVP Local-First completo com monorepo `backend/` (Express + `node:sqlite` + Multer) e `frontend/` (React + Vite + Tailwind + Lucide + `eslint-plugin-jsx-a11y`).
+- CRUD de projetos, Linha do Tempo, Galeria de Prints (clique, drag & drop e `Ctrl+V` + lightbox) e Cofre de Prompts com cópia em 1 clique.
 
 ---
 
